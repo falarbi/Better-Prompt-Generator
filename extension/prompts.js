@@ -24,6 +24,12 @@ const PROMPT_TYPES = {
     task: "Give feedback on my writing without rewriting it for me.",
     extras: ["Point out unclear arguments.", "Comment on structure and grammar.", "Ask for my draft if I have not pasted it."]
   },
+  teach: {
+    label: "Do it and teach me",
+    role: "an expert teacher",
+    task: "Complete this task as a worked solution, and teach me how you did it so I can do it myself.",
+    extras: ["Show the full solution step by step.", "Explain why you took each step, in plain language.", "Point out common mistakes.", "Say which parts I should verify, and do not invent facts or sources.", "Then give me a similar practice task and check my attempt."]
+  },
   coding: {
     label: "Coding help",
     role: "a programming tutor",
