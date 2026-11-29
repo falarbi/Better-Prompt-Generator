@@ -24,7 +24,10 @@
       border: 1px solid #bcc5d0; border-radius: 6px; }
     p { margin: 8px 0 0; }
     .field { margin-bottom: 10px; }
-    .field button { margin-top: 6px; padding: 5px 10px; }
+    .suggestions { max-height: 180px; overflow-y: auto; margin: 4px 0 0; padding: 4px; list-style: none; border: 1px solid #bcc5d0; border-radius: 6px; }
+    .suggestions[hidden] { display: none; }
+    .suggestions li { padding: 7px; border-radius: 4px; cursor: pointer; }
+    .suggestions li:hover, .suggestions li[aria-selected="true"] { background: #dce8fb; }
   ` });
 
   const logo = () => {
@@ -48,23 +51,22 @@
   const fields = {
     type: el("select", {}, ...options(Object.entries(PROMPT_TYPES).map(([k, t]) => [k, t.label]))),
     topic: el("textarea", { rows: 3, required: true }),
-    course: el("select"),
+    course: el("input"),
     level: el("select", {}, ...options(["high school", "undergraduate", "postgraduate"].map(v => [v, v]))),
     format: el("select", {}, ...options(["step-by-step explanation", "bullet-point summary", "table", "short paragraphs with examples"].map(v => [v, v])))
   };
   fields.level.value = "undergraduate";
   const names = { type: "Task", topic: "Topic or question", course: "Course", level: "Level", format: "Answer format" };
 
-  const ownCourse = el("input");
-  const courseToggle = el("button", { type: "button" });
-  const getCourse = setupCoursePicker(fields.course, ownCourse, courseToggle);
+  const courseList = el("ul", { id: "course-list", className: "suggestions" });
+  const getCourse = setupCourseSearch(fields.course, courseList);
 
   const status = el("p", { role: "status" });
   const close = el("button", { type: "button", className: "close", textContent: "✕", ariaLabel: "Close" });
   const form = el("form", { hidden: true },
     el("header", {}, logo(), el("b", {}, "Student Prompt Generator"), close),
     ...Object.entries(fields).map(([k, f]) => k === "course"
-      ? el("div", { className: "field" }, names[k], f, ownCourse, courseToggle)
+      ? el("div", { className: "field" }, names[k], f, courseList)
       : el("label", {}, names[k], f)),
     el("button", { type: "submit", textContent: "Put prompt in chat" }), status);
   const toggle = el("button", { type: "button", className: "open", title: "Student Prompt Generator" }, logo(), "Better prompt");

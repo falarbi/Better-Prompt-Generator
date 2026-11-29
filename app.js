@@ -4,7 +4,7 @@ for (const [key, t] of Object.entries(PROMPT_TYPES)) {
   $("type").add(new Option(t.label, key));
 }
 
-const getCourse = setupCoursePicker($("course"), $("own-course"), $("course-toggle"));
+const getCourse = setupCourseSearch($("course"), $("course-list"));
 
 $("form").addEventListener("submit", e => {
   e.preventDefault();

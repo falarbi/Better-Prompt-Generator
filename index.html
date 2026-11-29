@@ -22,11 +22,8 @@
         <textarea id="topic" rows="3" required placeholder="e.g. How a three-phase induction motor works"></textarea>
       </label>
       <div class="field">Course or subject
-        <div class="course-row">
-          <select id="course"></select>
-          <input id="own-course">
-          <button id="course-toggle" type="button">Type my own</button>
-        </div>
+        <input id="course">
+        <ul id="course-list" class="suggestions" hidden></ul>
       </div>
       <label>Your level
         <select id="level">

@@ -116,26 +116,69 @@ const KNUST_PROGRAMMES = {
   ]
 };
 
-// Fills the dropdown and lets the button switch between the list and typing.
-function setupCoursePicker(select, input, button) {
-  select.add(new Option("Select your programme (optional)", ""));
-  for (const [college, programmes] of Object.entries(KNUST_PROGRAMMES)) {
-    const group = document.createElement("optgroup");
-    group.label = college;
-    group.append(...programmes.map(p => new Option(p, p)));
-    select.append(group);
-  }
-  input.placeholder = "Type your course or subject";
-  input.setAttribute("aria-label", "Your own course or subject");
-  select.setAttribute("aria-label", "KNUST programme");
-  const show = typing => {
-    input.hidden = !typing;
-    select.hidden = typing;
-    input.style.display = typing ? "block" : "none";
-    select.style.display = typing ? "none" : "block";
-    button.textContent = typing ? "Back to list" : "Type my own";
+// Search box: suggestions narrow as you type. Any other text is kept as typed.
+function setupCourseSearch(input, list) {
+  const all = Object.values(KNUST_PROGRAMMES).flat();
+  let active = -1;
+
+  input.placeholder = "Type to search, or enter your own";
+  input.autocomplete = "off";
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-label", "Course or subject");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-controls", list.id);
+  list.setAttribute("role", "listbox");
+
+  const close = () => {
+    list.hidden = true;
+    active = -1;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
   };
-  button.addEventListener("click", () => { show(input.hidden); (input.hidden ? select : input).focus(); });
-  show(false);
-  return () => (input.hidden ? select.value : input.value.trim());
+  const choose = text => { input.value = text; close(); };
+
+  const open = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const matches = all.filter(p => words.every(w => p.toLowerCase().includes(w)));
+    list.replaceChildren(...matches.map((p, i) => {
+      const item = document.createElement("li");
+      item.id = `${list.id}-${i}`;
+      item.textContent = p;
+      item.setAttribute("role", "option");
+      item.addEventListener("mousedown", e => e.preventDefault()); // keep focus in the box
+      item.addEventListener("click", e => { e.preventDefault(); choose(p); });
+      return item;
+    }));
+    active = -1;
+    input.removeAttribute("aria-activedescendant");
+    list.hidden = !matches.length;
+    input.setAttribute("aria-expanded", String(!list.hidden));
+  };
+
+  input.addEventListener("input", open);
+  input.addEventListener("focus", open);
+  input.addEventListener("click", open);
+  input.addEventListener("blur", close);
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (list.hidden) open();
+      const n = list.children.length;
+      if (!n) return;
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      active = active < 0 ? (step > 0 ? 0 : n - 1) : (active + step + n) % n;
+      [...list.children].forEach((li, i) => li.setAttribute("aria-selected", String(i === active)));
+      input.setAttribute("aria-activedescendant", list.children[active].id);
+      list.children[active].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && !list.hidden && active >= 0) {
+      e.preventDefault();
+      choose(list.children[active].textContent);
+    } else if (e.key === "Escape" && !list.hidden) {
+      e.preventDefault();
+      e.stopPropagation(); // close only the list, not the panel
+      close();
+    }
+  });
+  close();
+  return () => input.value.trim();
 }
