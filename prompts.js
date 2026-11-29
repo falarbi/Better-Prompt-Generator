@@ -38,15 +38,14 @@ const PROMPT_TYPES = {
   }
 };
 
-function buildPrompt({ type, topic, course, level, format, image }) {
+function buildPrompt({ type, topic, course, level, format }) {
   const t = PROMPT_TYPES[type];
   const lines = [
     `Act as ${t.role}. I am ${/^[aeiou]/i.test(level) ? "an" : "a"} ${level} student${course ? ` studying ${course}` : ""}.`,
     "",
     `Task: ${t.task}`,
-    `Topic: ${topic.trim() || "See the attached image."}`
+    `Topic: ${topic.trim()}`
   ];
-  if (image) lines.push("", "I am attaching an image of the question or material. First read it and restate what it asks, including any values, labels or diagrams. Tell me if any part is unclear or missing. Do not guess.");
   lines.push("", "Please:", ...t.extras.map(e => `- ${e}`),
     "", `Answer format: ${format}.`,
     "If any important detail is missing, ask me before answering.");

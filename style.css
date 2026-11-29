@@ -15,6 +15,3 @@ button { padding: 10px 18px; font: inherit; border: 0; border-radius: 6px; backg
 .combo input { padding-right: 44px; }
 .combo .arrow { position: absolute; top: 0; bottom: 0; right: 0; width: 40px; margin: 0; padding: 0; border: 0; border-radius: 0 6px 6px 0; background: transparent; color: #1c2430; cursor: pointer; }
 .combo .suggestions { position: absolute; top: 100%; left: 0; right: 0; z-index: 10; box-shadow: 0 8px 20px #0003; }
-canvas { display: block; max-width: 100%; max-height: 220px; margin: 8px 0; border: 1px solid #bcc5d0; border-radius: 6px; }
-canvas[hidden] { display: none; }
-#image-status { font-weight: 400; margin: 6px 0 0; }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Student Prompt Generator",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Helps students write better AI prompts, right inside the chat.",
   "content_scripts": [
     {
@@ -12,7 +12,6 @@
       ],
       "js": [
         "courses.js",
-        "image.js",
         "prompts.js",
         "content.js"
       ],

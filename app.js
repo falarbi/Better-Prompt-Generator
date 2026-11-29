@@ -6,19 +6,15 @@ for (const [key, t] of Object.entries(PROMPT_TYPES)) {
 
 const getCourse = setupCourseSearch($("course"), $("course-list"));
 
-$("image").addEventListener("imagechange", e => { $("topic").required = !e.detail; });
-const hasImage = setupImage({ input: $("image"), canvas: $("preview"), copy: $("copy-image"), remove: $("remove-image"), status: $("image-status") });
-
 $("form").addEventListener("submit", e => {
   e.preventDefault();
-  if (!hasImage() && !$("topic").value.trim()) { $("topic").value = ""; $("form").reportValidity(); return; }
+  if (!$("topic").value.trim()) { $("topic").value = ""; $("form").reportValidity(); return; }
   const data = Object.fromEntries(
     ["type", "topic", "level", "format"].map(id => [id, $(id).value])
   );
   data.course = getCourse();
-  data.image = hasImage();
   $("output").value = buildPrompt(data);
-  $("status").textContent = data.image ? "After pasting the prompt, use Copy image above and paste that too." : "";
+  $("status").textContent = "";
   $("result").hidden = false;
   $("result").scrollIntoView({ behavior: "smooth" });
 });
