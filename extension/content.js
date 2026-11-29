@@ -48,11 +48,10 @@
     topic: el("textarea", { rows: 3, required: true }),
     course: el("input"),
     level: el("select", {}, ...options(["high school", "undergraduate", "postgraduate"].map(v => [v, v]))),
-    progress: el("textarea", { rows: 2 }),
     format: el("select", {}, ...options(["step-by-step explanation", "bullet-point summary", "table", "short paragraphs with examples"].map(v => [v, v])))
   };
   fields.level.value = "undergraduate";
-  const names = { type: "Task", topic: "Topic or question", course: "Course", level: "Level", progress: "What you have so far", format: "Answer format" };
+  const names = { type: "Task", topic: "Topic or question", course: "Course", level: "Level", format: "Answer format" };
 
   const status = el("p", { role: "status" });
   const close = el("button", { type: "button", className: "close", textContent: "✕", ariaLabel: "Close" });

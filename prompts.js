@@ -38,7 +38,7 @@ const PROMPT_TYPES = {
   }
 };
 
-function buildPrompt({ type, topic, course, level, progress, format }) {
+function buildPrompt({ type, topic, course, level, format }) {
   const t = PROMPT_TYPES[type];
   const lines = [
     `Act as ${t.role}. I am ${/^[aeiou]/i.test(level) ? "an" : "a"} ${level} student${course ? ` studying ${course}` : ""}.`,
@@ -46,7 +46,6 @@ function buildPrompt({ type, topic, course, level, progress, format }) {
     `Task: ${t.task}`,
     `Topic: ${topic.trim()}`
   ];
-  if (progress.trim()) lines.push(`What I have so far: ${progress.trim()}`);
   lines.push("", "Please:", ...t.extras.map(e => `- ${e}`),
     "", `Answer format: ${format}.`,
     "If any important detail is missing, ask me before answering.");

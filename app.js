@@ -8,7 +8,7 @@ $("form").addEventListener("submit", e => {
   e.preventDefault();
   if (!$("topic").value.trim()) { $("topic").value = ""; $("form").reportValidity(); return; }
   const data = Object.fromEntries(
-    ["type", "topic", "course", "level", "progress", "format"].map(id => [id, $(id).value])
+    ["type", "topic", "course", "level", "format"].map(id => [id, $(id).value])
   );
   $("output").value = buildPrompt(data);
   $("status").textContent = "";
