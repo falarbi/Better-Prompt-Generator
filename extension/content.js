@@ -1,0 +1,101 @@
+(() => {
+  const host = document.createElement("div");
+  const root = host.attachShadow({ mode: "open" });
+  const el = (tag, props = {}, ...kids) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...kids);
+    return node;
+  };
+
+  const style = el("style", { textContent: `
+    * { box-sizing: border-box; font: 14px system-ui, sans-serif; }
+    button { padding: 9px 14px; border: 0; border-radius: 20px; background: #1f5fbf; color: #fff; cursor: pointer; }
+    .open { display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px #0004; }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    header .close { margin-left: auto; background: transparent; color: #1c2430; padding: 4px 8px; }
+    button:hover { filter: brightness(1.1); }
+    .open { position: fixed; right: 16px; bottom: 90px; z-index: 2147483647; }
+    form { position: fixed; right: 16px; bottom: 140px; z-index: 2147483647; width: 320px; max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 160px); overflow: auto; padding: 14px; background: #fff; color: #1c2430;
+      border: 1px solid #bcc5d0; border-radius: 10px; box-shadow: 0 8px 30px #0004; }
+    form[hidden] { display: none; }
+    label { display: block; margin-bottom: 10px; }
+    input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 7px; background: #fff; color: #1c2430;
+      border: 1px solid #bcc5d0; border-radius: 6px; }
+    p { margin: 8px 0 0; }
+  ` });
+
+  const logo = () => {
+    const ns = "http://www.w3.org/2000/svg";
+    const make = (tag, attrs) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      return n;
+    };
+    const s = make("svg", { viewBox: "0 0 128 128", width: 24, height: 24, "aria-hidden": "true" });
+    s.append(...[...LOGO].map(([tag, attrs]) => make(tag, attrs)));
+    return s;
+  };
+  const LOGO = [
+    ["rect", {"width": "128", "height": "128", "rx": "28", "fill": "#1f4fbf"}],
+    ["path", {"d": "M30 28h68a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H62L38 112V92h-8a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12z", "fill": "#fff"}],
+    ["path", {"d": "M64 36Q69 55 88 60Q69 65 64 84Q59 65 40 60Q59 55 64 36z", "fill": "#f5a623"}],
+  ];
+
+  const options = list => list.map(([value, text]) => new Option(text, value));
+  const fields = {
+    type: el("select", {}, ...options(Object.entries(PROMPT_TYPES).map(([k, t]) => [k, t.label]))),
+    topic: el("textarea", { rows: 3, required: true }),
+    course: el("input"),
+    level: el("select", {}, ...options(["high school", "undergraduate", "postgraduate"].map(v => [v, v]))),
+    progress: el("textarea", { rows: 2 }),
+    format: el("select", {}, ...options(["step-by-step explanation", "bullet-point summary", "table", "short paragraphs with examples"].map(v => [v, v])))
+  };
+  fields.level.value = "undergraduate";
+  const names = { type: "Task", topic: "Topic or question", course: "Course", level: "Level", progress: "What you have so far", format: "Answer format" };
+
+  const status = el("p", { role: "status" });
+  const close = el("button", { type: "button", className: "close", textContent: "✕", ariaLabel: "Close" });
+  const form = el("form", { hidden: true },
+    el("header", {}, logo(), el("b", {}, "Student Prompt Generator"), close),
+    ...Object.entries(fields).map(([k, f]) => el("label", {}, names[k], f)),
+    el("button", { type: "submit", textContent: "Put prompt in chat" }), status);
+  const toggle = el("button", { type: "button", className: "open", title: "Student Prompt Generator" }, logo(), "Better prompt");
+
+  // The sites' chat boxes: editable div or textarea. Pick the last visible one.
+  const chatBox = () => [...document.querySelectorAll('#prompt-textarea, div[contenteditable="true"], textarea')]
+    .filter(n => n.getClientRects().length).pop();
+  const read = box => (box.value ?? box.innerText).trim();
+
+  function write(box, text) {
+    box.focus();
+    if (box.tagName === "TEXTAREA") box.select();
+    else getSelection().selectAllChildren(box);
+    return document.execCommand("insertText", false, text);
+  }
+
+  toggle.addEventListener("click", () => {
+    form.hidden = !form.hidden;
+    status.textContent = "";
+    const box = chatBox();
+    // Start from whatever the student already typed in the chat.
+    if (!form.hidden && box && read(box)) fields.topic.value = read(box);
+  });
+
+  close.addEventListener("click", () => { form.hidden = true; toggle.focus(); });
+  form.addEventListener("keydown", e => { if (e.key === "Escape") close.click(); });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!fields.topic.value.trim()) { status.textContent = "Please enter a topic."; return; }
+    const data = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.value]));
+    const box = chatBox();
+    // Never overwrite text typed after the panel opened.
+    if (box && read(box) && read(box) !== fields.topic.value.trim() && !confirm("Replace the text in the chat box?")) return;
+    if (box && write(box, buildPrompt(data))) form.hidden = true;
+    else status.textContent = "Couldn't find the chat box. Click inside it and try again.";
+  });
+
+  root.append(style, form, toggle);
+  document.body.append(host);
+})();

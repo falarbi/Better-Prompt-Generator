@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Prompt Generator</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <img src="logo.svg" alt="" width="72" height="72">
+    <h1>Student Prompt Generator</h1>
+    <p>Fill in the details and get a clear prompt to paste into any AI assistant.</p>
+
+    <form id="form">
+      <label>What do you need help with?
+        <select id="type"></select>
+      </label>
+      <label>Topic or question *
+        <textarea id="topic" rows="3" required placeholder="e.g. How a three-phase induction motor works"></textarea>
+      </label>
+      <label>Course or subject
+        <input id="course" placeholder="e.g. Electrical Engineering">
+      </label>
+      <label>Your level
+        <select id="level">
+          <option>high school</option>
+          <option selected>undergraduate</option>
+          <option>postgraduate</option>
+        </select>
+      </label>
+      <label>What have you done or understood so far?
+        <textarea id="progress" rows="2"></textarea>
+      </label>
+      <label>Preferred answer format
+        <select id="format">
+          <option>step-by-step explanation</option>
+          <option>bullet-point summary</option>
+          <option>table</option>
+          <option>short paragraphs with examples</option>
+        </select>
+      </label>
+      <button type="submit">Generate prompt</button>
+    </form>
+
+    <section id="result" hidden>
+      <h2>Your prompt</h2>
+      <textarea id="output" rows="14"></textarea>
+      <button id="copy" type="button">Copy</button>
+      <span id="status" role="status"></span>
+    </section>
+  </main>
+  <script src="prompts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
