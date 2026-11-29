@@ -4,12 +4,15 @@ for (const [key, t] of Object.entries(PROMPT_TYPES)) {
   $("type").add(new Option(t.label, key));
 }
 
+const getCourse = setupCoursePicker($("course"), $("own-course"), $("course-toggle"));
+
 $("form").addEventListener("submit", e => {
   e.preventDefault();
   if (!$("topic").value.trim()) { $("topic").value = ""; $("form").reportValidity(); return; }
   const data = Object.fromEntries(
-    ["type", "topic", "course", "level", "format"].map(id => [id, $(id).value])
+    ["type", "topic", "level", "format"].map(id => [id, $(id).value])
   );
+  data.course = getCourse();
   $("output").value = buildPrompt(data);
   $("status").textContent = "";
   $("result").hidden = false;

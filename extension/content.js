@@ -23,6 +23,8 @@
     input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 7px; background: #fff; color: #1c2430;
       border: 1px solid #bcc5d0; border-radius: 6px; }
     p { margin: 8px 0 0; }
+    .field { margin-bottom: 10px; }
+    .field button { margin-top: 6px; padding: 5px 10px; }
   ` });
 
   const logo = () => {
@@ -46,18 +48,24 @@
   const fields = {
     type: el("select", {}, ...options(Object.entries(PROMPT_TYPES).map(([k, t]) => [k, t.label]))),
     topic: el("textarea", { rows: 3, required: true }),
-    course: el("input"),
+    course: el("select"),
     level: el("select", {}, ...options(["high school", "undergraduate", "postgraduate"].map(v => [v, v]))),
     format: el("select", {}, ...options(["step-by-step explanation", "bullet-point summary", "table", "short paragraphs with examples"].map(v => [v, v])))
   };
   fields.level.value = "undergraduate";
   const names = { type: "Task", topic: "Topic or question", course: "Course", level: "Level", format: "Answer format" };
 
+  const ownCourse = el("input");
+  const courseToggle = el("button", { type: "button" });
+  const getCourse = setupCoursePicker(fields.course, ownCourse, courseToggle);
+
   const status = el("p", { role: "status" });
   const close = el("button", { type: "button", className: "close", textContent: "✕", ariaLabel: "Close" });
   const form = el("form", { hidden: true },
     el("header", {}, logo(), el("b", {}, "Student Prompt Generator"), close),
-    ...Object.entries(fields).map(([k, f]) => el("label", {}, names[k], f)),
+    ...Object.entries(fields).map(([k, f]) => k === "course"
+      ? el("div", { className: "field" }, names[k], f, ownCourse, courseToggle)
+      : el("label", {}, names[k], f)),
     el("button", { type: "submit", textContent: "Put prompt in chat" }), status);
   const toggle = el("button", { type: "button", className: "open", title: "Student Prompt Generator" }, logo(), "Better prompt");
 
@@ -88,6 +96,7 @@
     e.preventDefault();
     if (!fields.topic.value.trim()) { status.textContent = "Please enter a topic."; return; }
     const data = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.value]));
+    data.course = getCourse();
     const box = chatBox();
     // Never overwrite text typed after the panel opened.
     if (box && read(box) && read(box) !== fields.topic.value.trim() && !confirm("Replace the text in the chat box?")) return;
