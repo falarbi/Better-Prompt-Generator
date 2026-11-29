@@ -10,6 +10,7 @@ Open `index.html` in a browser. No installation needed.
 ## Files
 - `index.html` - the page
 - `style.css` - the look
+- `image.js` - optional question image (stays on the device)
 - `courses.js` - KNUST programme list
 - `prompts.js` - prompt types and prompt-building logic
 - `app.js` - form and copy button

@@ -18,9 +18,16 @@
       <label>What do you need help with?
         <select id="type"></select>
       </label>
-      <label>Topic or question *
+      <label>Topic or question (or add an image)
         <textarea id="topic" rows="3" required placeholder="e.g. How a three-phase induction motor works"></textarea>
       </label>
+      <div class="field">Image of the question (optional)
+        <input id="image" type="file" aria-label="Image of the question">
+        <canvas id="preview" hidden></canvas>
+        <button id="copy-image" type="button" hidden>Copy image</button>
+        <button id="remove-image" type="button" hidden>Remove image</button>
+        <p id="image-status" role="status"></p>
+      </div>
       <div class="field">Course or subject
         <input id="course">
         <ul id="course-list" class="suggestions" hidden></ul>
@@ -51,6 +58,7 @@
     </section>
   </main>
   <script src="courses.js"></script>
+  <script src="image.js"></script>
   <script src="prompts.js"></script>
   <script src="app.js"></script>
 </body>

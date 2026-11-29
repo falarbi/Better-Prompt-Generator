@@ -23,6 +23,9 @@
     input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 7px; background: #fff; color: #1c2430;
       border: 1px solid #bcc5d0; border-radius: 6px; }
     p { margin: 8px 0 0; }
+    canvas { display: block; max-width: 100%; max-height: 140px; margin: 8px 0; }
+    canvas[hidden], button[hidden] { display: none; }
+    .field > button { margin: 0 6px 0 0; padding: 5px 10px; }
     .field { margin-bottom: 10px; }
     .suggestions { max-height: 180px; overflow-y: auto; margin: 4px 0 0; padding: 4px; list-style: none; border: 1px solid #bcc5d0; border-radius: 6px; }
     .suggestions[hidden] { display: none; }
@@ -65,12 +68,20 @@
   const courseList = el("ul", { id: "course-list", className: "suggestions" });
 
   const status = el("p", { role: "status" });
+  const picker = el("input", { type: "file", ariaLabel: "Image of the question" });
+  const preview = el("canvas");
+  const copyImage = el("button", { type: "button", textContent: "Copy image" });
+  const removeImage = el("button", { type: "button", textContent: "Remove image" });
+  const imageStatus = el("p", { role: "status" });
+  picker.addEventListener("imagechange", e => { fields.topic.required = !e.detail; });
+  const hasImage = setupImage({ input: picker, canvas: preview, copy: copyImage, remove: removeImage, status: imageStatus });
+  const imageField = el("div", { className: "field" }, "Image of the question (optional)", picker, preview, copyImage, removeImage, imageStatus);
   const close = el("button", { type: "button", className: "close", textContent: "✕", ariaLabel: "Close" });
   const form = el("form", { hidden: true },
     el("header", {}, logo(), el("b", {}, "Student Prompt Generator"), close),
     ...Object.entries(fields).map(([k, f]) => k === "course"
       ? el("div", { className: "field" }, names[k], f, courseList)
-      : el("label", {}, names[k], f)),
+      : k === "topic" ? [el("label", {}, names[k], f), imageField] : el("label", {}, names[k], f)).flat(),
     el("button", { type: "submit", textContent: "Put prompt in chat" }), status);
   // Set up after the box is in the form, so the arrow wraps it in place.
   const getCourse = setupCourseSearch(fields.course, courseList);
@@ -101,14 +112,16 @@
 
   form.addEventListener("submit", e => {
     e.preventDefault();
-    if (!fields.topic.value.trim()) { status.textContent = "Please enter a topic."; return; }
+    if (!hasImage() && !fields.topic.value.trim()) { status.textContent = "Please enter a topic or add an image."; return; }
     const data = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.value]));
     data.course = getCourse();
+    data.image = hasImage();
     const box = chatBox();
     // Never overwrite text typed after the panel opened.
     if (box && read(box) && read(box) !== fields.topic.value.trim() && !confirm("Replace the text in the chat box?")) return;
-    if (box && write(box, buildPrompt(data))) form.hidden = true;
-    else status.textContent = "Couldn't find the chat box. Click inside it and try again.";
+    if (!box || !write(box, buildPrompt(data))) status.textContent = "Couldn't find the chat box. Click inside it and try again.";
+    else if (!data.image) form.hidden = true;
+    else status.textContent = "Prompt added. Now click Copy image and paste it into the chat before sending.";
   });
 
   root.append(style, form, toggle);
