@@ -26,6 +26,10 @@
     .field { margin-bottom: 10px; }
     .suggestions { max-height: 180px; overflow-y: auto; margin: 4px 0 0; padding: 4px; list-style: none; border: 1px solid #bcc5d0; border-radius: 6px; }
     .suggestions[hidden] { display: none; }
+    .combo { position: relative; }
+    .combo input { padding-right: 44px; }
+    .combo .arrow { position: absolute; top: 0; bottom: 0; right: 0; width: 40px; margin: 0; padding: 0; border: 0; border-radius: 0 6px 6px 0; background: transparent; color: #1c2430; cursor: pointer; }
+    .combo .suggestions { background: #fff; position: absolute; top: 100%; left: 0; right: 0; z-index: 10; box-shadow: 0 8px 20px #0003; }
     .suggestions li { padding: 7px; border-radius: 4px; cursor: pointer; }
     .suggestions li:hover, .suggestions li[aria-selected="true"] { background: #dce8fb; }
   ` });
@@ -59,7 +63,6 @@
   const names = { type: "Task", topic: "Topic or question", course: "Course", level: "Level", format: "Answer format" };
 
   const courseList = el("ul", { id: "course-list", className: "suggestions" });
-  const getCourse = setupCourseSearch(fields.course, courseList);
 
   const status = el("p", { role: "status" });
   const close = el("button", { type: "button", className: "close", textContent: "✕", ariaLabel: "Close" });
@@ -69,6 +72,8 @@
       ? el("div", { className: "field" }, names[k], f, courseList)
       : el("label", {}, names[k], f)),
     el("button", { type: "submit", textContent: "Put prompt in chat" }), status);
+  // Set up after the box is in the form, so the arrow wraps it in place.
+  const getCourse = setupCourseSearch(fields.course, courseList);
   const toggle = el("button", { type: "button", className: "open", title: "Student Prompt Generator" }, logo(), "Better prompt");
 
   // The sites' chat boxes: editable div or textarea. Pick the last visible one.

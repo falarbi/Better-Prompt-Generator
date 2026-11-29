@@ -116,7 +116,7 @@ const KNUST_PROGRAMMES = {
   ]
 };
 
-// Search box: suggestions narrow as you type. Any other text is kept as typed.
+// Typeable dropdown: the arrow shows every option, typing filters them, any other text is kept.
 function setupCourseSearch(input, list) {
   const all = Object.values(KNUST_PROGRAMMES).flat();
   let active = -1;
@@ -129,6 +129,18 @@ function setupCourseSearch(input, list) {
   input.setAttribute("aria-controls", list.id);
   list.setAttribute("role", "listbox");
 
+  // Put an arrow inside the box and the list right under it.
+  const combo = document.createElement("div");
+  combo.className = "combo";
+  const arrow = document.createElement("button");
+  arrow.type = "button";
+  arrow.className = "arrow";
+  arrow.textContent = "▾";
+  arrow.tabIndex = -1;
+  arrow.setAttribute("aria-label", "Show all programmes");
+  input.replaceWith(combo);
+  combo.append(input, arrow, list);
+
   const close = () => {
     list.hidden = true;
     active = -1;
@@ -137,8 +149,8 @@ function setupCourseSearch(input, list) {
   };
   const choose = text => { input.value = text; close(); };
 
-  const open = () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const open = filter => {
+    const words = filter ? input.value.toLowerCase().split(/\s+/).filter(Boolean) : [];
     const matches = all.filter(p => words.every(w => p.toLowerCase().includes(w)));
     list.replaceChildren(...matches.map((p, i) => {
       const item = document.createElement("li");
@@ -155,14 +167,21 @@ function setupCourseSearch(input, list) {
     input.setAttribute("aria-expanded", String(!list.hidden));
   };
 
-  input.addEventListener("input", open);
-  input.addEventListener("focus", open);
-  input.addEventListener("click", open);
+  input.addEventListener("input", () => open(true));
+  input.addEventListener("focus", () => open(false));
+  input.addEventListener("click", () => open(false));
+  arrow.addEventListener("mousedown", e => e.preventDefault());
+  arrow.addEventListener("click", e => {
+    e.preventDefault();
+    if (!list.hidden) return close();
+    input.focus();
+    open(false);
+  });
   input.addEventListener("blur", close);
   input.addEventListener("keydown", e => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      if (list.hidden) open();
+      if (list.hidden) open(false);
       const n = list.children.length;
       if (!n) return;
       const step = e.key === "ArrowDown" ? 1 : -1;
