@@ -41,7 +41,7 @@ const PROMPT_TYPES = {
 function buildPrompt({ type, topic, course, level, progress, format }) {
   const t = PROMPT_TYPES[type];
   const lines = [
-    `Act as ${t.role}. I am a ${level} student${course ? ` studying ${course}` : ""}.`,
+    `Act as ${t.role}. I am ${/^[aeiou]/i.test(level) ? "an" : "a"} ${level} student${course ? ` studying ${course}` : ""}.`,
     "",
     `Task: ${t.task}`,
     `Topic: ${topic.trim()}`
