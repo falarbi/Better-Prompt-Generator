@@ -38,8 +38,21 @@ const PROMPT_TYPES = {
   }
 };
 
+// Formats that ask the AI to produce something. They replace the task type's
+// own instructions, which may say not to write code or answers.
+const OUTPUT_FORMATS = {
+  "code with each step explained": {
+    task: "Write the code for this, and teach me how it works.",
+    extras: ["State the programming language. If I have not named one, ask me.", "Give complete, commented code.", "Explain each step in plain language.", "Show how to run and test it, with example output.", "Then suggest a small change for me to try myself."]
+  },
+  "draft for me to edit": {
+    task: "Write a first draft that I will check and edit into my own work.",
+    extras: ["Show how it should be structured.", "Mark places for my own ideas, examples or data with [brackets].", "Briefly explain why each section is there.", "Do not invent facts, quotes or sources. Flag anything I must verify.", "Finish with a checklist for editing it."]
+  }
+};
+
 function buildPrompt({ type, topic, course, level, format }) {
-  const t = PROMPT_TYPES[type];
+  const t = { ...PROMPT_TYPES[type], ...OUTPUT_FORMATS[format] };
   const lines = [
     `Act as ${t.role}. I am ${/^[aeiou]/i.test(level) ? "an" : "a"} ${level} student${course ? ` studying ${course}` : ""}.`,
     "",

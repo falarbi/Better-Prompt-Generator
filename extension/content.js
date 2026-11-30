@@ -57,7 +57,7 @@
     topic: el("textarea", { rows: 3, required: true }),
     course: el("input"),
     level: el("select", {}, ...options(["high school", "undergraduate", "postgraduate"].map(v => [v, v]))),
-    format: el("select", {}, ...options(["step-by-step explanation", "bullet-point summary", "table", "short paragraphs with examples"].map(v => [v, v])))
+    format: el("select", {}, ...options(["step-by-step explanation", "bullet-point summary", "table", "short paragraphs with examples", "code with each step explained", "draft for me to edit"].map(v => [v, v])))
   };
   fields.level.value = "undergraduate";
   const names = { type: "Task", topic: "Topic or question", course: "Course", level: "Level", format: "Answer format" };
