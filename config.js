@@ -1,9 +1,17 @@
-// Edit these three things, then push. Nothing here is secret.
+// Edit these, then push. Nothing here is secret.
 window.PAY = {
-  // Paste your Paystack Payment Page link here (looks like https://paystack.com/pay/your-name)
+  // Your Paystack Payment Page link (looks like https://paystack.shop/pay/your-name)
   link: "",
-  listPrice: "$5",   // the "full price" shown crossed out
-  price: "$1",       // the launch price students pay
-  // SHA-256 hashes of valid access codes. Make new ones with: node make-codes.js 20
-  hashes: ["202f68572e38c4bb6038318e904eb7e87a357be00489fa8bd81c80f7036e40b1", "f86b1c338e7588ed71d6b731bb3044dcce9d8f8862a07aa3ee1fb8ba6a23dde7", "10f6c1b8a293074a2138c206a689342e3301a58e15de4e7729b5ea71d691c8ee", "058927dbeb68a3be25b512362ffba375befad057de67a22b2a9895ac61f5855b", "2684a45b0c78de895211d516aca06f90d6a8a873fdfe1f33b1b4e7b072b63560"]
+  listPrice: "GH₵ 55",   // the "full price" shown crossed out
+  price: "GH₵ 11",       // the launch price students pay
+  // Address of your Cloudflare Worker (see worker/README.md). Checks codes sent by SMS after payment.
+  api: "",
+  // Gift codes you hand out for free (stored as SHA-256 hashes, so the codes themselves aren't visible here)
+  hashes: [
+    "0bdd259e857c51f8a436ee0ea4acd43663bc3529a58d8e3394373ccbd7348022",
+    "fdb24a865e97e545afe6a2288d9b5c98182fcfef1867883c2b8c7f22f0942599",
+    "da78e82c6efe702f1ea34ea2873a635b32288a0fc8f40b6c26e1b53e4948ff13",
+    "95c13aecc3f211e449228eeb8656bd2074bf06dabcea6acd3a408cda0049f2b9",
+    "3c4fbd3e78ada16336e572fc0bee03ffa1fcb2addf3fcb7c0f8b0ca2514be556"
+  ]
 };

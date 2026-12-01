@@ -12,7 +12,13 @@
     $("g-form").addEventListener("submit", async e => {
       e.preventDefault();
       const code = $("g-code").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
-      const ok = code && (P.hashes || []).includes(await hex(code));
+      let ok = code && (P.hashes || []).includes(await hex(code));
+      if (code && !ok && P.api) {
+        try {
+          const r = await fetch(P.api.replace(/\/$/, "") + "/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code }) });
+          ok = r.ok && (await r.json()).ok === true;
+        } catch { $("g-msg").textContent = "Couldn't reach the server. Check your internet and try again."; return; }
+      }
       if (!ok) { $("g-msg").textContent = "That code didn't work. Check it and try again."; return; }
       try { localStorage.setItem("unlocked", "1"); } catch {}
       root.classList.add("unlocked");

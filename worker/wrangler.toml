@@ -1,0 +1,13 @@
+name = "prompt-codes"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://falarbi.github.io"
+PRICE_PESEWAS = "1100"      # GH₵ 11 = 1100 pesewas. Change if you change the price.
+SMS_SENDER = "PromptGen"
+
+# Create the storage first:  npx wrangler kv namespace create CODES  -> paste the id below
+[[kv_namespaces]]
+binding = "CODES"
+id = "PASTE_ID_HERE"
