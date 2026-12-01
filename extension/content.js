@@ -32,6 +32,16 @@
     .combo .suggestions { background: #fff; position: absolute; top: 100%; left: 0; right: 0; z-index: 10; box-shadow: 0 8px 20px #0003; }
     .suggestions li { padding: 7px; border-radius: 4px; cursor: pointer; }
     .suggestions li:hover, .suggestions li[aria-selected="true"] { background: #dce8fb; }
+      form { border-radius: 18px; border-color: #d5def0; color: #17213a; }
+    header b { font-weight: 700; }
+    label, .field { font-weight: 600; }
+    label span { font: inherit; }
+    input, select, textarea { border: 1.5px solid #d5def0; border-radius: 10px; padding: 9px 10px; font-weight: 400; }
+    :is(input, select, textarea):focus { outline: none; border-color: #1f4fbf; box-shadow: 0 0 0 3px #1f4fbf26; }
+    button { background: #1f4fbf; font-weight: 600; }
+    button:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+    button[type="submit"] { width: 100%; padding: 12px; }
+    .combo .arrow, header .close { background: transparent; }
   ` });
 
   const logo = () => {

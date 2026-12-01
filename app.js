@@ -2,6 +2,15 @@ const $ = id => document.getElementById(id);
 
 for (const [key, t] of Object.entries(PROMPT_TYPES)) {
   $("type").add(new Option(t.label, key));
+
+  const radio = Object.assign(document.createElement("input"), { type: "radio", name: "task", value: key, checked: key === $("type").value });
+  radio.addEventListener("change", () => {
+    $("type").value = key;
+    $("type").dispatchEvent(new Event("change"));
+  });
+  const chip = document.createElement("label");
+  chip.append(radio, Object.assign(document.createElement("span"), { textContent: t.label }));
+  $("chips").append(chip);
 }
 
 const getCourse = setupCourseSearch($("course"), $("course-list"));
