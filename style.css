@@ -57,3 +57,12 @@ legend small { display: block; font-size: 13px; font-weight: 400; opacity: .75; 
 [data-theme="dark"] :is(button:not(#theme, .arrow), .chips input:checked + span) { color: #101a33; }
 [data-theme="dark"] .suggestions li:is(:hover, [aria-selected="true"]) { background: #31457a; }
 [data-theme="dark"] .combo .arrow { color: var(--ink); }
+
+/* Small header, kept on one row */
+.top { flex-wrap: nowrap; gap: 8px; }
+.brand { min-width: 0; gap: 8px; font-size: 13px; line-height: 1.3; }
+.brand img { width: 28px; height: 28px; }
+#theme { flex: none; gap: 5px; font-size: 11px; font-weight: 500; }
+.track { width: 34px; height: 18px; }
+.knob { width: 14px; height: 14px; top: 2px; left: 2px; }
+#theme[aria-checked="true"] .knob { transform: translateX(16px); }
