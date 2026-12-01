@@ -6,11 +6,19 @@ for (const [key, t] of Object.entries(PROMPT_TYPES)) {
 
 const getCourse = setupCourseSearch($("course"), $("course-list"));
 
+function showMaterial() {
+  const { material } = PROMPT_TYPES[$("type").value];
+  $("material-field").hidden = !material;
+  $("material-label").textContent = material ? `Paste your ${material} (recommended)` : "";
+}
+$("type").addEventListener("change", showMaterial);
+showMaterial();
+
 $("form").addEventListener("submit", e => {
   e.preventDefault();
   if (!$("topic").value.trim()) { $("topic").value = ""; $("form").reportValidity(); return; }
   const data = Object.fromEntries(
-    ["type", "topic", "level", "format"].map(id => [id, $(id).value])
+    ["type", "topic", "material", "level", "format"].map(id => [id, $(id).value])
   );
   data.course = getCourse();
   $("output").value = buildPrompt(data);

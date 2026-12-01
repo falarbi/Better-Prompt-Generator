@@ -18,7 +18,7 @@
     form { position: fixed; right: 16px; bottom: 140px; z-index: 2147483647; width: 320px; max-width: calc(100vw - 32px);
       max-height: calc(100vh - 160px); overflow: auto; padding: 14px; background: #fff; color: #1c2430;
       border: 1px solid #bcc5d0; border-radius: 10px; box-shadow: 0 8px 30px #0004; }
-    form[hidden] { display: none; }
+    form[hidden], label[hidden] { display: none; }
     label { display: block; margin-bottom: 10px; }
     input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 7px; background: #fff; color: #1c2430;
       border: 1px solid #bcc5d0; border-radius: 6px; }
@@ -55,14 +55,22 @@
   const fields = {
     type: el("select", {}, ...options(Object.entries(PROMPT_TYPES).map(([k, t]) => [k, t.label]))),
     topic: el("textarea", { rows: 3, required: true }),
+    material: el("textarea", { rows: 4, placeholder: "Paste the text here. For a file or photo, leave this empty and attach it in the chat." }),
     course: el("input"),
     level: el("select", {}, ...options(["high school", "undergraduate", "postgraduate"].map(v => [v, v]))),
     format: el("select", {}, ...options(["step-by-step explanation", "bullet-point summary", "table", "short paragraphs with examples", "code with each step explained", "draft for me to edit"].map(v => [v, v])))
   };
   fields.level.value = "undergraduate";
-  const names = { type: "Task", topic: "Topic or question", course: "Course", level: "Level", format: "Answer format" };
+  const names = { type: "Task", topic: "Topic or question", material: "", course: "Course", level: "Level", format: "Answer format" };
 
   const courseList = el("ul", { id: "course-list", className: "suggestions" });
+
+  const materialText = el("span");
+  const showMaterial = () => {
+    const { material } = PROMPT_TYPES[fields.type.value];
+    fields.material.parentNode.hidden = !material;
+    materialText.textContent = material ? `Paste your ${material} (recommended)` : "";
+  };
 
   const status = el("p", { role: "status" });
   const close = el("button", { type: "button", className: "close", textContent: "✕", ariaLabel: "Close" });
@@ -70,10 +78,12 @@
     el("header", {}, logo(), el("b", {}, "Student Prompt Generator"), close),
     ...Object.entries(fields).map(([k, f]) => k === "course"
       ? el("div", { className: "field" }, names[k], f, courseList)
-      : el("label", {}, names[k], f)),
+      : el("label", {}, k === "material" ? materialText : names[k], f)),
     el("button", { type: "submit", textContent: "Put prompt in chat" }), status);
   // Set up after the box is in the form, so the arrow wraps it in place.
   const getCourse = setupCourseSearch(fields.course, courseList);
+  fields.type.addEventListener("change", showMaterial);
+  showMaterial();
   const toggle = el("button", { type: "button", className: "open", title: "Student Prompt Generator" }, logo(), "Better prompt");
 
   // The sites' chat boxes: editable div or textarea. Pick the last visible one.

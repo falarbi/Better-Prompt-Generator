@@ -2,6 +2,7 @@
 const PROMPT_TYPES = {
   assignment: {
     label: "Understanding an assignment",
+    material: "assignment question", mustHave: true,
     role: "a patient tutor",
     task: "Help me understand and plan my assignment. Do not write the final answer for me.",
     extras: ["Explain what the question is asking.", "Suggest an outline.", "Ask me one question to check my understanding."]
@@ -20,18 +21,21 @@ const PROMPT_TYPES = {
   },
   writing: {
     label: "Improving my writing",
+    material: "draft", mustHave: true,
     role: "a writing mentor",
     task: "Give feedback on my writing without rewriting it for me.",
-    extras: ["Point out unclear arguments.", "Comment on structure and grammar.", "Ask for my draft if I have not pasted it."]
+    extras: ["Point out unclear arguments.", "Comment on structure and grammar."]
   },
   teach: {
     label: "Do it and teach me",
+    material: "full question",
     role: "an expert teacher",
     task: "Complete this task as a worked solution, and teach me how you did it so I can do it myself.",
     extras: ["Show the full solution step by step.", "Explain why you took each step, in plain language.", "Point out common mistakes.", "Say which parts I should verify, and do not invent facts or sources.", "Then give me a similar practice task and check my attempt."]
   },
   coding: {
     label: "Coding help",
+    material: "code or full question",
     role: "a programming tutor",
     task: "Help me solve this programming problem.",
     extras: ["Give hints before code.", "Explain the cause of any error.", "Help me test my solution."]
@@ -51,7 +55,7 @@ const OUTPUT_FORMATS = {
   }
 };
 
-function buildPrompt({ type, topic, course, level, format }) {
+function buildPrompt({ type, topic, course, level, format, material = "" }) {
   const t = { ...PROMPT_TYPES[type], ...OUTPUT_FORMATS[format] };
   const lines = [
     `Act as ${t.role}. I am ${/^[aeiou]/i.test(level) ? "an" : "a"} ${level} student${course ? ` studying ${course}` : ""}.`,
@@ -59,6 +63,10 @@ function buildPrompt({ type, topic, course, level, format }) {
     `Task: ${t.task}`,
     `Topic: ${topic.trim()}`
   ];
+  const text = t.material ? material.trim() : "";
+  if (text) lines.push("", `Here is my ${t.material}:`, '"""', text, '"""');
+  else if (t.mustHave) lines.push("", `I have not included my ${t.material} here. If it is not attached to this message, ask me to paste or attach it, then wait for my reply before doing anything else. Do not guess what it says.`);
+  else if (t.material) lines.push("", `If the topic above is not enough to work from, ask me for the ${t.material} first.`);
   lines.push("", "Please:", ...t.extras.map(e => `- ${e}`),
     "", `Answer format: ${format}.`,
     "If any important detail is missing, ask me before answering.");
