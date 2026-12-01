@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=2.8.0">
+  <link rel="stylesheet" href="style.css?v=2.9.0">
 </head>
 <body>
   <main>
@@ -18,21 +18,22 @@
         <span aria-hidden="true">Light mode</span><span class="track"><span class="knob"></span></span><span aria-hidden="true">Dark mode</span>
       </button>
     </div>
-    <script src="theme.js?v=2.8.0"></script>
+    <script src="theme.js?v=2.9.0"></script>
     <h1>What are you working on?</h1>
     <p class="intro">Get a clear prompt to paste into any AI assistant.</p>
 
     <form id="form">
+      <p class="note">* Required</p>
       <fieldset>
         <legend>I need help with * <small>Select one</small></legend>
         <div class="chips" id="chips"></div>
       </fieldset>
       <select id="type" hidden></select>
       <label>Topic or question *
-        <textarea id="topic" rows="3" required placeholder="e.g. How a three-phase induction motor works"></textarea>
+        <textarea id="topic" rows="2" required placeholder="e.g. How a three-phase induction motor works"></textarea>
       </label>
       <label id="material-field"><span id="material-label"></span>
-        <textarea id="material" rows="5" maxlength="10000" aria-describedby="material-count" placeholder="Paste the text here. If it is a file or photo, leave this empty and attach it in the AI chat."></textarea>
+        <textarea id="material" rows="3" maxlength="10000" aria-describedby="material-count" placeholder="Paste the text here. If it is a file or photo, leave this empty and attach it in the AI chat."></textarea>
         <small id="material-count" class="count" aria-live="off"></small>
       </label>
       <div class="field">Course or subject *
@@ -42,19 +43,19 @@
       <div class="pair">
       <label>Your level *
         <select id="level">
-          <option>high school</option>
-          <option selected>undergraduate</option>
-          <option>postgraduate</option>
+          <option value="high school">High school</option>
+          <option value="undergraduate" selected>Undergraduate</option>
+          <option value="postgraduate">Postgraduate</option>
         </select>
       </label>
       <label>Answer format *
         <select id="format">
-          <option>step-by-step explanation</option>
-          <option>bullet-point summary</option>
-          <option>table</option>
-          <option>short paragraphs with examples</option>
-          <option>code with each step explained</option>
-          <option>draft for me to edit</option>
+          <option value="step-by-step explanation">Step-by-step explanation</option>
+          <option value="bullet-point summary">Bullet-point summary</option>
+          <option value="table">Table</option>
+          <option value="short paragraphs with examples">Short paragraphs with examples</option>
+          <option value="code with each step explained">Code with each step explained</option>
+          <option value="draft for me to edit">Draft for me to edit</option>
         </select>
       </label>
       </div>
@@ -63,13 +64,14 @@
 
     <section id="result" hidden>
       <h2>Your prompt</h2>
+      <p class="next">Copy it, paste it into your AI chat, then press send.</p>
       <div class="bubble"><textarea id="output" rows="14" aria-label="Your prompt"></textarea></div>
-      <button id="copy" type="button">Copy</button>
+      <button id="copy" type="button">Copy prompt</button>
       <span id="status" role="status"></span>
     </section>
   </main>
-  <script src="courses.js?v=2.8.0"></script>
-  <script src="prompts.js?v=2.8.0"></script>
-  <script src="app.js?v=2.8.0"></script>
+  <script src="courses.js?v=2.9.0"></script>
+  <script src="prompts.js?v=2.9.0"></script>
+  <script src="app.js?v=2.9.0"></script>
 </body>
 </html>
