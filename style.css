@@ -42,7 +42,13 @@ h2 { font: 700 22px "Bricolage Grotesque", system-ui, sans-serif; margin: 0 0 10
 
 /* Light mode is the blue design above. Night Study is dark mode. */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-#theme { padding: 7px 14px; font-size: 14px; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); white-space: nowrap; }
+#theme { display: flex; align-items: center; gap: 6px; padding: 4px; background: transparent; color: var(--ink); }
+.track { position: relative; width: 48px; height: 26px; border-radius: 999px; background: #8a94a8; transition: background .2s; }
+.knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0006; transition: transform .2s; }
+#theme[aria-checked="true"] .track { background: #ffb224; }
+#theme[aria-checked="true"] .knob { transform: translateX(22px); }
+@media (prefers-reduced-motion: reduce) { .track, .knob { transition: none; } }
+legend small { display: block; font-size: 13px; font-weight: 400; opacity: .75; }
 :root[data-theme="dark"] { --ink: #f2f5ff; --blue: #ffb224; --sky: #101a33; --line: #3a4a75; color-scheme: dark; }
 [data-theme="dark"] form { background: #1b2847; }
 [data-theme="dark"] :is(input, select, textarea, .suggestions) { background: #22325a; color: var(--ink); }

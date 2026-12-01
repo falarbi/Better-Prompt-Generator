@@ -66,12 +66,12 @@
     type: el("select", {}, ...options(Object.entries(PROMPT_TYPES).map(([k, t]) => [k, t.label]))),
     topic: el("textarea", { rows: 3, required: true }),
     material: el("textarea", { rows: 4, placeholder: "Paste the text here. For a file or photo, leave this empty and attach it in the chat." }),
-    course: el("input"),
+    course: el("input", { required: true }),
     level: el("select", {}, ...options(["high school", "undergraduate", "postgraduate"].map(v => [v, v]))),
     format: el("select", {}, ...options(["step-by-step explanation", "bullet-point summary", "table", "short paragraphs with examples", "code with each step explained", "draft for me to edit"].map(v => [v, v])))
   };
   fields.level.value = "undergraduate";
-  const names = { type: "Task", topic: "Topic or question", material: "", course: "Course", level: "Level", format: "Answer format" };
+  const names = { type: "I need help with * (select one)", topic: "Topic or question *", material: "", course: "Course or subject *", level: "Your level *", format: "Answer format *" };
 
   const courseList = el("ul", { id: "course-list", className: "suggestions" });
 
@@ -122,6 +122,7 @@
   form.addEventListener("submit", e => {
     e.preventDefault();
     if (!fields.topic.value.trim()) { status.textContent = "Please enter a topic."; return; }
+    if (!getCourse()) { status.textContent = "Please choose or type your course."; return; }
     const data = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.value]));
     data.course = getCourse();
     const box = chatBox();

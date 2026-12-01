@@ -8,21 +8,23 @@
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=2.2.0">
+  <link rel="stylesheet" href="style.css?v=2.3.0">
 </head>
 <body>
   <main>
     <div class="top">
       <div class="brand"><img src="logo.svg" alt="" width="36" height="36">Student Prompt Generator</div>
-      <button id="theme" type="button">Dark mode</button>
+      <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span aria-hidden="true">☀️</span><span class="track"><span class="knob"></span></span><span aria-hidden="true">🌙</span>
+      </button>
     </div>
-    <script src="theme.js?v=2.2.0"></script>
+    <script src="theme.js?v=2.3.0"></script>
     <h1>What are you working on?</h1>
     <p class="intro">Get a clear prompt to paste into any AI assistant.</p>
 
     <form id="form">
       <fieldset>
-        <legend>I need help with</legend>
+        <legend>I need help with * <small>Select one</small></legend>
         <div class="chips" id="chips"></div>
       </fieldset>
       <select id="type" hidden></select>
@@ -32,19 +34,19 @@
       <label id="material-field"><span id="material-label"></span>
         <textarea id="material" rows="5" placeholder="Paste the text here. If it is a file or photo, leave this empty and attach it in the AI chat."></textarea>
       </label>
-      <div class="field">Course or subject
-        <input id="course">
+      <div class="field">Course or subject *
+        <input id="course" required>
         <ul id="course-list" class="suggestions" hidden></ul>
       </div>
       <div class="pair">
-      <label>Your level
+      <label>Your level *
         <select id="level">
           <option>high school</option>
           <option selected>undergraduate</option>
           <option>postgraduate</option>
         </select>
       </label>
-      <label>Answer format
+      <label>Answer format *
         <select id="format">
           <option>step-by-step explanation</option>
           <option>bullet-point summary</option>
@@ -65,8 +67,8 @@
       <span id="status" role="status"></span>
     </section>
   </main>
-  <script src="courses.js?v=2.2.0"></script>
-  <script src="prompts.js?v=2.2.0"></script>
-  <script src="app.js?v=2.2.0"></script>
+  <script src="courses.js?v=2.3.0"></script>
+  <script src="prompts.js?v=2.3.0"></script>
+  <script src="app.js?v=2.3.0"></script>
 </body>
 </html>

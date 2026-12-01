@@ -3,7 +3,7 @@
   const button = document.getElementById("theme");
   const apply = dark => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    button.textContent = dark ? "☀️ Light mode" : "🌙 Dark mode";
+    button.setAttribute("aria-checked", String(dark));
   };
   let dark = false;
   try { dark = localStorage.getItem("theme") === "dark"; } catch {}

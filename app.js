@@ -26,6 +26,7 @@ showMaterial();
 $("form").addEventListener("submit", e => {
   e.preventDefault();
   if (!$("topic").value.trim()) { $("topic").value = ""; $("form").reportValidity(); return; }
+  if (!getCourse()) { $("course").value = ""; $("form").reportValidity(); return; }
   const data = Object.fromEntries(
     ["type", "topic", "material", "level", "format"].map(id => [id, $(id).value])
   );
