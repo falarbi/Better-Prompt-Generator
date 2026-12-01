@@ -65,7 +65,7 @@
   const fields = {
     type: el("select", {}, ...options(Object.entries(PROMPT_TYPES).map(([k, t]) => [k, t.label]))),
     topic: el("textarea", { rows: 3, required: true }),
-    material: el("textarea", { rows: 4, placeholder: "Paste the text here. For a file or photo, leave this empty and attach it in the chat." }),
+    material: el("textarea", { rows: 4, maxLength: 10000, placeholder: "Paste the text here. For a file or photo, leave this empty and attach it in the chat." }),
     course: el("input", { required: true }),
     level: el("select", {}, ...options(["high school", "undergraduate", "postgraduate"].map(v => [v, v]))),
     format: el("select", {}, ...options(["step-by-step explanation", "bullet-point summary", "table", "short paragraphs with examples", "code with each step explained", "draft for me to edit"].map(v => [v, v])))
@@ -82,13 +82,22 @@
     materialText.textContent = material ? `Paste your ${material} (recommended)` : "";
   };
 
+  const count = el("span");
+  const countMaterial = () => {
+    const used = fields.material.value.length;
+    count.textContent = `${used.toLocaleString("en")} / 10,000 characters` +
+      (used >= 10000 ? ". Limit reached: check nothing was cut off, or attach the file in the chat." : "");
+  };
+  fields.material.addEventListener("input", countMaterial);
+  countMaterial();
+
   const status = el("p", { role: "status" });
   const close = el("button", { type: "button", className: "close", textContent: "✕", ariaLabel: "Close" });
   const form = el("form", { hidden: true },
     el("header", {}, logo(), el("b", {}, "Student Prompt Generator"), close),
     ...Object.entries(fields).map(([k, f]) => k === "course"
       ? el("div", { className: "field" }, names[k], f, courseList)
-      : el("label", {}, k === "material" ? materialText : names[k], f)),
+      : el("label", {}, k === "material" ? materialText : names[k], f, ...(k === "material" ? [count] : []))),
     el("button", { type: "submit", textContent: "Put prompt in chat" }), status);
   // Set up after the box is in the form, so the arrow wraps it in place.
   const getCourse = setupCourseSearch(fields.course, courseList);

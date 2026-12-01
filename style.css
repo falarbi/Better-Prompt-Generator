@@ -66,3 +66,14 @@ legend small { display: block; font-size: 13px; font-weight: 400; opacity: .75; 
 .track { width: 34px; height: 18px; }
 .knob { width: 14px; height: 14px; top: 2px; left: 2px; }
 #theme[aria-checked="true"] .knob { transform: translateX(16px); }
+.count { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; opacity: .75; }
+
+/* Big app name; small switch on its own line above it */
+.top { flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+.brand { gap: 10px; font: 700 clamp(19px, 5.6vw, 28px)/1.2 "Bricolage Grotesque", system-ui, sans-serif; }
+.brand img { width: 40px; height: 40px; }
+#theme { align-self: flex-end; gap: 4px; padding: 2px; font-size: 10px; }
+.track { width: 30px; height: 16px; }
+.knob { width: 12px; height: 12px; }
+#theme[aria-checked="true"] .knob { transform: translateX(14px); }
+h1 { font-size: clamp(22px, 6vw, 30px); }
