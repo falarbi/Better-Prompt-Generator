@@ -41,8 +41,8 @@ h2 { font: 700 22px "Bricolage Grotesque", system-ui, sans-serif; margin: 0 0 10
 #status { margin-left: 10px; }
 
 /* Light mode is the blue design above. Night Study is dark mode. */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-#theme { display: flex; align-items: center; gap: 6px; padding: 4px; background: transparent; color: var(--ink); }
+.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+#theme { display: flex; align-items: center; gap: 8px; margin-left: auto; padding: 4px; font-size: 14px; white-space: nowrap; background: transparent; color: var(--ink); }
 .track { position: relative; width: 48px; height: 26px; border-radius: 999px; background: #8a94a8; transition: background .2s; }
 .knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0006; transition: transform .2s; }
 #theme[aria-checked="true"] .track { background: #ffb224; }
@@ -57,5 +57,3 @@ legend small { display: block; font-size: 13px; font-weight: 400; opacity: .75; 
 [data-theme="dark"] :is(button:not(#theme, .arrow), .chips input:checked + span) { color: #101a33; }
 [data-theme="dark"] .suggestions li:is(:hover, [aria-selected="true"]) { background: #31457a; }
 [data-theme="dark"] .combo .arrow { color: var(--ink); }
-[data-theme="dark"] .chips { display: grid; grid-template-columns: 1fr 1fr; }
-[data-theme="dark"] .chips span { height: 100%; display: flex; align-items: center; border-radius: 12px; }
