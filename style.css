@@ -39,3 +39,19 @@ h2 { font: 700 22px "Bricolage Grotesque", system-ui, sans-serif; margin: 0 0 10
 .bubble { position: relative; background: var(--blue); border-radius: 20px 20px 20px 4px; padding: 10px; margin-bottom: 14px; }
 #output { margin: 0; border: 0; font-size: 15px; }
 #status { margin-left: 10px; }
+
+/* Themes: Sunny (day) and Night Study (dark) */
+:root { --ink: #1a1a1a; --blue: #1a1a1a; --on: #ffd43b; --sky: #ffd43b; --line: #e4e4e4; --card: #fff; --field: #fff; --hover: #fff3bf; --hint: #6b6b6b; --ring: #1f4fbf; }
+:root[data-theme="dark"] { --ink: #f2f5ff; --blue: #ffb224; --on: #101a33; --sky: #101a33; --line: #3a4a75; --card: #1b2847; --field: #22325a; --hover: #31457a; --hint: #aab6d6; --ring: #ffb224; color-scheme: dark; }
+form { background: var(--card); }
+input, select, textarea, .suggestions { background: var(--field); color: var(--ink); }
+::placeholder { color: var(--hint); }
+:is(input, select, textarea):focus { border-color: var(--ring); box-shadow: 0 0 0 3px var(--ring); }
+button, .chips input:checked + span { color: var(--on); }
+button:focus-visible, .chips input:focus-visible + span { outline-color: var(--ring); }
+.suggestions li:hover, .suggestions li[aria-selected="true"] { background: var(--hover); }
+.combo .arrow { color: var(--ink); }
+.chips { display: grid; grid-template-columns: 1fr 1fr; }
+.chips span { height: 100%; display: flex; align-items: center; border-radius: 12px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#theme { padding: 7px 14px; font-size: 14px; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); white-space: nowrap; }
