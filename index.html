@@ -8,9 +8,26 @@
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=3.2.0">
+  <link rel="stylesheet" href="style.css?v=3.3.0">
+  <script src="config.js?v=3.3.0"></script>
+  <script src="gate.js?v=3.3.0"></script>
 </head>
 <body>
+  <section id="gate" aria-labelledby="g-title">
+    <div class="gate-card">
+      <img src="logo.svg" alt="" width="56" height="56">
+      <h2 id="g-title">Write better prompts in seconds</h2>
+      <p>Pick your task, answer 4 quick questions, and get a prompt ready to paste into ChatGPT, Claude or Gemini.</p>
+      <p class="price"><s id="g-list"></s> <strong id="g-price"></strong></p>
+      <p class="deal">Launch price. One payment, yours to keep.</p>
+      <a id="g-pay" class="pay" href="#">Pay with MoMo or card</a>
+      <form id="g-form">
+        <label for="g-code">Already paid? Enter your access code</label>
+        <div class="row"><input id="g-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234"><button type="submit">Unlock</button></div>
+        <p id="g-msg" role="alert"></p>
+      </form>
+    </div>
+  </section>
   <main>
     <div class="top">
       <div class="brand"><img src="logo.svg" alt="" width="36" height="36"><span>Student Prompt<br>Generator</span></div>
@@ -18,7 +35,7 @@
         <span aria-hidden="true">Light mode</span><span class="track"><span class="knob"></span></span><span aria-hidden="true">Dark mode</span>
       </button>
     </div>
-    <script src="theme.js?v=3.2.0"></script>
+    <script src="theme.js?v=3.3.0"></script>
     <h1>What are you working on?</h1>
     <p class="intro">Get a clear prompt to paste into any AI assistant.</p>
 
@@ -73,8 +90,8 @@
     <button type="submit" form="form">Generate prompt</button>
     <p class="mark">franslab</p>
   </footer>
-  <script src="courses.js?v=3.2.0"></script>
-  <script src="prompts.js?v=3.2.0"></script>
-  <script src="app.js?v=3.2.0"></script>
+  <script src="courses.js?v=3.3.0"></script>
+  <script src="prompts.js?v=3.3.0"></script>
+  <script src="app.js?v=3.3.0"></script>
 </body>
 </html>
