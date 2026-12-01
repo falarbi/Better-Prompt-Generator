@@ -89,3 +89,10 @@ h1 { font-size: clamp(22px, 6vw, 30px); }
 h1 { margin-top: 22px; }
 .note { margin: 0 0 10px; font-size: 12px; opacity: .75; }
 .next { margin: -4px 0 12px; font-size: 14px; }
+
+/* Generate button stays at the bottom of the screen */
+html { scroll-padding-bottom: 96px; }
+body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--sky); border-top: 1px solid var(--line); }
+.bar button { display: block; max-width: 528px; margin: 0 auto; }
+[data-theme="dark"] .bar button { color: #101a33; }
