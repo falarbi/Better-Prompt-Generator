@@ -2,8 +2,8 @@
 window.PAY = {
   // Your Paystack Payment Page link (looks like https://paystack.shop/pay/your-name)
   link: "https://paystack.shop/pay/1kb2oii1fp",
-  listPrice: "GH₵ 55",   // the "full price" shown crossed out
-  price: "GH₵ 11",       // the launch price students pay
+  listPrice: "GH₵ 25",   // the "full price" shown crossed out
+  price: "GH₵ 10",       // the launch price students pay
   // Address of your Cloudflare Worker (see worker/README.md). Checks codes sent by SMS after payment.
   api: "",
   // Gift codes you hand out for free (stored as SHA-256 hashes, so the codes themselves aren't visible here)
