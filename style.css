@@ -96,3 +96,9 @@ body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--sky); border-top: 1px solid var(--line); }
 .bar button { display: block; max-width: 528px; margin: 0 auto; }
 [data-theme="dark"] .bar button { color: #101a33; }
+
+/* Trademark line under the button */
+html { scroll-padding-bottom: 116px; }
+body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+.bar { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+.mark { margin: 5px 0 0; text-align: center; font-size: 12px; font-weight: 600; opacity: .75; }
