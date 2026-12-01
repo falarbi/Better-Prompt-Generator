@@ -102,27 +102,3 @@ html { scroll-padding-bottom: 116px; }
 body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 .bar { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
 .mark { margin: 5px 0 0; text-align: center; font-size: 12px; font-weight: 600; opacity: .75; }
-
-/* Payment gate */
-html:not(.unlocked) :is(main, .bar) { display: none; }
-html.unlocked #gate { display: none; }
-#gate { min-height: 100vh; display: grid; place-items: center; padding: 20px 16px; }
-.gate-card { width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 28px 22px; text-align: center; }
-.gate-card h2 { margin: 12px 0 6px; font: 700 26px/1.15 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.02em; }
-.gate-card p { margin: 0 0 12px; }
-.gate-card .price { margin: 18px 0 0; font-size: 20px; }
-.gate-card .price s { opacity: .55; }
-.gate-card .price strong { font-size: 44px; line-height: 1; color: var(--blue); }
-.gate-card .deal { font-size: 14px; opacity: .8; }
-.pay { display: block; padding: 14px; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; }
-.pay:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
-#g-form { margin-top: 22px; padding-top: 18px; border-top: 1.5px solid var(--line); text-align: left; }
-#g-form label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
-#g-form .row { display: flex; gap: 8px; }
-#g-form input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .08em; }
-#g-msg { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; color: #c0341d; }
-[data-theme="dark"] .gate-card { background: #1b2847; }
-[data-theme="dark"] .pay { color: #101a33; }
-[data-theme="dark"] #g-msg { color: #ff8a73; }
-#g-form button[type="submit"] { width: auto; padding: 12px 22px; }
-#gate #g-form { background: none; border-radius: 0; padding: 18px 0 0; }
