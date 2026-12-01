@@ -116,9 +116,10 @@ html.unlocked #gate { display: none; }
 .gate-card .deal { font-size: 14px; opacity: .8; }
 .pay { display: block; padding: 14px; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; }
 .pay:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
-#g-form { margin-top: 22px; padding-top: 18px; border-top: 1.5px solid var(--line); text-align: left; }
+#g-form, .gift { margin-top: 22px; padding-top: 18px; border-top: 1.5px solid var(--line); text-align: left; }
 #g-form label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
-#g-form .row { display: flex; gap: 8px; }
+#g-form .row { display: flex; gap: 8px; flex-wrap: wrap; }
+#g-form .row input { flex: 1 1 150px; }
 #g-form input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .08em; }
 #g-msg { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; color: #c0341d; }
 [data-theme="dark"] .gate-card { background: #1b2847; }
@@ -126,3 +127,20 @@ html.unlocked #gate { display: none; }
 [data-theme="dark"] #g-msg { color: #ff8a73; }
 #g-form button[type="submit"] { width: auto; padding: 12px 22px; }
 #gate #g-form { background: none; border-radius: 0; padding: 18px 0 0; }
+
+/* Email sign-in and gift code */
+.signin { margin: 0 0 10px; font-weight: 700; }
+#g-form .link { margin-top: 8px; padding: 0; background: none; color: var(--blue); font-size: 14px; font-weight: 600; text-decoration: underline; border-radius: 0; }
+#g-form input[type="email"], #g-otp { text-transform: none; }
+#g-otp { letter-spacing: .3em; }
+.gift { margin-top: 16px; padding-top: 14px; border-top: 1.5px solid var(--line); text-align: left; }
+.gift summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.gift .row { display: flex; gap: 8px; margin-top: 10px; }
+.gift input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .08em; }
+#g-gmsg { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; color: #c0341d; }
+.gift button[type="submit"] { width: auto; padding: 12px 22px; }
+[data-theme="dark"] #g-gmsg { color: #ff8a73; }
+[data-theme="dark"] #g-form .link { color: #ffb224; }
+
+#g-msg.info { color: inherit; opacity: .85; }
+[data-theme="dark"] #g-msg.info { color: inherit; }

@@ -22,10 +22,23 @@
       <p class="deal">Launch price. One payment, yours to keep.</p>
       <a id="g-pay" class="pay" href="#">Pay with MoMo or card</a>
       <form id="g-form">
-        <label for="g-code">Already paid? Enter your access code</label>
-        <div class="row"><input id="g-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234"><button type="submit">Unlock</button></div>
+        <p class="signin">Already paid? Sign in</p>
+        <div id="g-step1">
+          <label for="g-email">The email you paid with</label>
+          <div class="row"><input id="g-email" type="email" autocomplete="email" placeholder="you@example.com"><button type="submit">Email me a code</button></div>
+        </div>
+        <div id="g-step2" hidden>
+          <label for="g-otp">Enter the 6-digit code we emailed to <span id="g-sent"></span></label>
+          <div class="row"><input id="g-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><button type="submit">Unlock</button></div>
+          <button type="button" id="g-back" class="link">Use a different email</button>
+        </div>
         <p id="g-msg" role="alert"></p>
       </form>
+      <details class="gift">
+        <summary>Have a gift code?</summary>
+        <form id="g-gift" class="row"><input id="g-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234"><button type="submit">Unlock</button></form>
+        <p id="g-gmsg" role="alert"></p>
+      </details>
     </div>
   </section>
   <main>
