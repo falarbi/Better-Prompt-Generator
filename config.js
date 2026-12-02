@@ -7,7 +7,7 @@ window.PAY = {
   listPrice: "GH₵ 25",   // the "full price" shown crossed out
   price: "GH₵ 10",       // the launch price students pay
   // Address of your Cloudflare Worker (see worker/README.md). Signs paid students in by email.
-  api: "",
+  api: "https://prompt-codes.francislarbi1134.workers.dev",
   // Gift codes you hand out for free (stored as SHA-256 hashes, so the codes themselves aren't visible here)
   hashes: [
     "0bdd259e857c51f8a436ee0ea4acd43663bc3529a58d8e3394373ccbd7348022",
