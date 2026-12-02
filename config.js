@@ -3,7 +3,7 @@ window.PAY = {
   // THE SWITCH: false = everyone uses the app free (lock screen hidden). Set to true when payments are ready.
   enabled: false,
   // Your Paystack Payment Page link (looks like https://paystack.shop/pay/your-name)
-  link: "https://paystack.shop/pay/1kb2oii1fp",
+  link: "https://paystack.shop/pay/1y7xm7ntea",
   listPrice: "GH₵ 25",   // the "full price" shown crossed out
   price: "GH₵ 10",       // the launch price students pay
   // Address of your Cloudflare Worker (see worker/README.md). Signs paid students in by email.
