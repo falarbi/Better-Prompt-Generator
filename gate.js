@@ -4,7 +4,8 @@
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
   // While payments are switched off (config.js), everyone gets in.
-  if (!(window.PAY || {}).enabled) { root.classList.add("unlocked"); return; }
+  // Add ?preview=1 to the address to test the lock screen yourself while it is switched off for everyone else.
+  if (!(window.PAY || {}).enabled && !/[?&]preview=1\b/.test(location.search)) { root.classList.add("unlocked"); return; }
   if (get("unlocked") === "1") root.classList.add("unlocked");
   const unlock = () => { set("unlocked", "1"); root.classList.add("unlocked"); window.scrollTo(0, 0); };
   const post = (path, body) => fetch(window.PAY.api.replace(/\/$/, "") + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then(r => r.json());
