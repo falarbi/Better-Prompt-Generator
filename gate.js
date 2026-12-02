@@ -3,6 +3,8 @@
   const root = document.documentElement;
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+  // While payments are switched off (config.js), everyone gets in.
+  if (!(window.PAY || {}).enabled) { root.classList.add("unlocked"); return; }
   if (get("unlocked") === "1") root.classList.add("unlocked");
   const unlock = () => { set("unlocked", "1"); root.classList.add("unlocked"); window.scrollTo(0, 0); };
   const post = (path, body) => fetch(window.PAY.api.replace(/\/$/, "") + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then(r => r.json());
@@ -10,9 +12,13 @@
   // Signed in by email earlier? Ask the server it still counts (it may have been signed out from another device).
   const token = get("token");
   if (token && (window.PAY || {}).api) {
-    post("/check", { token }).then(r => { if (r.ok === false) { set("token", null); set("unlocked", null); root.classList.remove("unlocked"); } }).catch(() => {});
+    post("/check", { token }).then(r => { if (r.ok === false) { set("token", null); set("unlocked", null); set("signedout", "1"); root.classList.remove("unlocked"); showSignedOut(); } }).catch(() => {});
   }
 
+  const showSignedOut = () => {
+    const m = document.getElementById("g-msg");
+    if (m) { m.textContent = "You were signed out on this device because the email was signed in on another one. Sign in again to continue."; m.classList.add("info"); set("signedout", null); }
+  };
   document.addEventListener("DOMContentLoaded", () => {
     const P = window.PAY || {};
     const $ = id => document.getElementById(id);
@@ -20,6 +26,7 @@
     const pay = $("g-pay");
     if (P.link) pay.href = P.link; else pay.addEventListener("click", e => { e.preventDefault(); $("g-msg").textContent = "Payment link not set up yet."; });
 
+    if (get("signedout") === "1") showSignedOut();
     // Sign in with the email that paid
     let email = "";
     const step = n => { $("g-step1").hidden = n !== 1; $("g-step2").hidden = n !== 2; $("g-msg").textContent = ""; $("g-msg").classList.remove("info"); $(n === 1 ? "g-email" : "g-otp").focus(); };

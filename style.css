@@ -144,3 +144,12 @@ html.unlocked #gate { display: none; }
 
 #g-msg.info { color: inherit; opacity: .85; }
 [data-theme="dark"] #g-msg.info { color: inherit; }
+
+/* Thank-you page */
+body.solo { padding-bottom: 0; }
+.solo-main { min-height: 100vh; display: grid; place-items: center; padding: 20px 16px; }
+.solo-title { margin: 12px 0 6px; font: 700 26px/1.15 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.02em; text-align: center; }
+.steps { margin: 14px 0 20px; padding: 0; list-style: none; counter-reset: s; text-align: left; }
+.steps li { position: relative; margin: 0 0 12px; padding-left: 40px; counter-increment: s; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
+[data-theme="dark"] .steps li::before { background: #ffb224; color: #101a33; }

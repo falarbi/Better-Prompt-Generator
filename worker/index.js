@@ -10,6 +10,8 @@
 //   wait:<email>   stops a new code being sent more than once a minute
 //   sess:<token>   a signed-in device
 
+import { codeEmail, welcomeEmail } from "./emails.js";
+
 const ok = (cors, body = { ok: true }, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "content-type": "application/json" } });
 const clean = e => String(e || "").trim().toLowerCase();
@@ -53,8 +55,7 @@ async function onPayment(request, env) {
   await env.CODES.put("paid:" + email, JSON.stringify({ ref, at: Date.now() }));
   await env.CODES.put("ref:" + ref, email);
   try {
-    await sendEmail(env, email, "You're in: Student Prompt Generator",
-      "<p>Thanks for your payment!</p><p>Open the site, tap <b>Already paid? Sign in</b>, and enter this email address. We'll send you a code to unlock the app.</p>");
+    await sendEmail(env, email, "You're in: Student Prompt Generator", welcomeEmail());
   } catch (e) { console.log("welcome email failed", ref, String(e)); }
   return new Response("ok");
 }
@@ -71,8 +72,7 @@ async function requestCode(request, env, cors) {
   await env.CODES.put("wait:" + email, "1", { expirationTtl: 60 });
   await env.CODES.put("otp:" + email, JSON.stringify({ code, tries: 0 }), { expirationTtl: 600 });
   try {
-    await sendEmail(env, email, "Your sign-in code: " + code,
-      `<p>Your Student Prompt Generator code is:</p><p style="font-size:28px;font-weight:700;letter-spacing:4px">${code}</p><p>It works for 10 minutes. If you didn't ask for it, ignore this email.</p>`);
+    await sendEmail(env, email, "Your sign-in code: " + code, codeEmail(code));
   } catch (e) { console.log("code email failed", String(e)); }
   return ok(cors);
 }

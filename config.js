@@ -1,10 +1,12 @@
 // Edit these, then push. Nothing here is secret.
 window.PAY = {
+  // THE SWITCH: false = everyone uses the app free (lock screen hidden). Set to true when payments are ready.
+  enabled: false,
   // Your Paystack Payment Page link (looks like https://paystack.shop/pay/your-name)
   link: "https://paystack.shop/pay/1kb2oii1fp",
   listPrice: "GH₵ 25",   // the "full price" shown crossed out
   price: "GH₵ 10",       // the launch price students pay
-  // Address of your Cloudflare Worker (see worker/README.md). Checks codes sent by SMS after payment.
+  // Address of your Cloudflare Worker (see worker/README.md). Signs paid students in by email.
   api: "",
   // Gift codes you hand out for free (stored as SHA-256 hashes, so the codes themselves aren't visible here)
   hashes: [
