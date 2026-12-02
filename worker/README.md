@@ -18,3 +18,11 @@ They then sign in with that email like anyone else. Remove with `kv key delete`.
 
 ## Switch someone off
 `npx wrangler kv key delete --binding=CODES "paid:someone@example.com"` (their devices are signed out on next visit).
+
+## Easier way: no installs, all in the Cloudflare website
+1. dash.cloudflare.com > Workers & Pages > Create > Workers > start from "Hello World" > name it `prompt-codes` > Deploy.
+2. Click **Edit code**, delete everything, paste all of `paste-into-cloudflare.js`, click **Deploy**.
+3. Workers & Pages > Storage & Databases > KV > Create a namespace named `CODES`.
+4. Your worker > Settings > Bindings > Add > KV namespace: variable name `CODES`, pick the namespace.
+5. Settings > Variables and Secrets: add text variables ALLOWED_ORIGIN = `https://falarbi.github.io`, PRICE_PESEWAS = `1000`, SENDER_EMAIL = your verified sender, SENDER_NAME = `Student Prompt Generator`, MAX_DEVICES = `3`. Add **secrets** PAYSTACK_SECRET and BREVO_API_KEY.
+6. Copy the worker address (ends in `.workers.dev`), then do steps 7 and 8 from the list above.
