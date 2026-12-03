@@ -1,0 +1,9 @@
+# Files that stay in GitHub and are not published on the website
+worker
+extension
+wrangler.jsonc
+.assetsignore
+.git
+README.md
+make-codes.js
+*.zip
