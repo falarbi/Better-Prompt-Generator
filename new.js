@@ -119,7 +119,7 @@ function drawRecent() {
   $("recent-list").replaceChildren(...list.map((r, i) => {
     const li = document.createElement("li"), b = document.createElement("button");
     b.type = "button";
-    b.dataset.name = r.data.topic.trim().replace(/\s+/g, " ").slice(0, 70) || "Untitled";
+    b.textContent = r.data.topic.trim().replace(/\s+/g, " ").slice(0, 70) || "Untitled";
     b.dataset.i = i;
     li.append(b);
     return li;

@@ -202,3 +202,7 @@ body.solo { padding-bottom: 0; }
 .newbtn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 [data-theme="dark"] .newbtn { color: var(--ink) !important; }
 [data-theme="dark"] .newbtn:hover { background: var(--blue); color: #101a33 !important; }
+.reshead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.reshead h2 { margin: 0; }
+.reshead .newbtn { margin-top: 0; padding: 8px 16px; }
+.reshead { margin-bottom: 6px; }
