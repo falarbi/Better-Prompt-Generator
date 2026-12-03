@@ -67,6 +67,7 @@ function buildCoachPrompt(s) {
   const who = { "high school": "a high school student", undergraduate: "an undergraduate student", postgraduate: "a postgraduate student" }[s.level] || "a student";
   const out = [`Hi! I'm ${who}${s.programme ? ` doing ${s.programme}` : ""}${s.course ? `${s.programme ? ", studying" : " studying"} ${s.course}` : ""}.`];
   if (s.detail) out.push(COACH_DETAIL[s.detail]);
+  if (s.rush) out.push("I'm short on time, so keep it brief and start with the most important points.");
   out.push("", h.ask, "", `Here's what I need help with: ${String(s.topic || "").trim()}`);
   if (s.extra && COACH_EXTRA[s.type]) out.push(COACH_EXTRA[s.type](String(s.extra).trim()));
   const stuck = [...(s.stuck || []), ...(s.stuckText ? [s.stuckText.trim()] : [])].filter(Boolean);

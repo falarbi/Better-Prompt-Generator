@@ -8,9 +8,9 @@
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=5.0.0">
-  <script src="config.js?v=5.0.0"></script>
-  <script src="gate.js?v=5.0.0"></script>
+  <link rel="stylesheet" href="style.css?v=5.1.1">
+  <script src="config.js?v=5.1.1"></script>
+  <script src="gate.js?v=5.1.1"></script>
 </head>
 <body>
   <section id="gate" aria-labelledby="g-title">
@@ -48,7 +48,7 @@
         <span aria-hidden="true">Light mode</span><span class="track"><span class="knob"></span></span><span aria-hidden="true">Dark mode</span>
       </button>
     </div>
-    <script src="theme.js?v=5.0.0"></script>
+    <script src="theme.js?v=5.1.1"></script>
     <h1>What are you working on?</h1>
     <p class="intro">Get a clear prompt to paste into any AI assistant.</p>
 
@@ -103,7 +103,14 @@
       <label>Where are you stuck? <small class="opt">optional</small>
         <input id="stuck" autocomplete="off" placeholder="Say what is confusing you">
       </label>
+      <label class="toggle"><input id="rush" type="checkbox"><span>I'm short on time, keep it brief</span></label>
     </form>
+
+    <details id="recent" class="recent" hidden>
+      <summary>Recent prompts</summary>
+      <ul id="recent-list"></ul>
+      <button id="recent-clear" type="button" class="link">Clear recent prompts</button>
+    </details>
 
     <section id="result" hidden>
       <h2>Your prompt</h2>
@@ -112,15 +119,24 @@
       <label class="toggle"><input id="ghana" type="checkbox" checked><span>Use examples from Ghana and British spelling</span></label>
       <button id="copy" type="button">Copy prompt</button>
       <span id="status" role="status"></span>
+      <p class="next">Or copy it and open your AI:</p>
+      <div class="ai-row" id="ai-row">
+        <button type="button" data-url="https://chatgpt.com/">ChatGPT</button>
+        <button type="button" data-url="https://claude.ai/new">Claude</button>
+        <button type="button" data-url="https://gemini.google.com/app">Gemini</button>
+      </div>
+      <h3>After you get the answer</h3>
+      <p class="next">Tap one to copy it, then paste it as your next message.</p>
+      <div class="followups" id="followups"></div>
     </section>
   </main>
   <footer class="bar">
     <button type="submit" form="form">Generate prompt</button>
     <p class="mark">franslab</p>
   </footer>
-  <script src="courses.js?v=5.0.0"></script>
-  <script src="prompts.js?v=5.0.0"></script>
-  <script src="prompts-coach.js?v=5.0.0"></script>
-  <script src="new.js?v=5.0.0"></script>
+  <script src="courses.js?v=5.1.1"></script>
+  <script src="prompts.js?v=5.1.1"></script>
+  <script src="prompts-coach.js?v=5.1.1"></script>
+  <script src="new.js?v=5.1.1"></script>
 </body>
 </html>
