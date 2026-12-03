@@ -72,15 +72,16 @@ async function copyText(text, done) {
   }
 }
 
-$("copy").addEventListener("click", () => copyText($("output").value, "Copied!"));
+$("copy").addEventListener("click", () => copyText($("output").value, "Copied. Paste it into your AI chat."));
 
 // Copy the prompt, then open the AI in a new tab so the student only has to paste.
 $("ai-row").addEventListener("click", async e => {
   const b = e.target.closest("button[data-url]");
   if (!b) return;
-  const win = window.open(b.dataset.url, "_blank", "noopener");
-  const ok = await copyText($("output").value, `Copied! Paste it into ${b.textContent} with Ctrl+V (or press and hold on a phone).`);
-  if (!win && ok) $("status").textContent += " Your browser blocked the new tab, so open it yourself.";
+  const win = window.open(b.dataset.url, "_blank");
+  if (win) win.opener = null;
+  const ok = await copyText($("output").value, `Copied. Paste it into ${b.textContent}.`);
+  if (!win && ok) $("status").textContent = `Copied. Your browser blocked the new tab, so open ${b.textContent} yourself and paste.`;
 });
 
 // Ready-made next messages for after the AI answers.
@@ -94,7 +95,7 @@ const FOLLOWUPS = [
 ];
 for (const [label, text] of FOLLOWUPS) {
   const b = Object.assign(document.createElement("button"), { type: "button", textContent: label });
-  b.addEventListener("click", () => copyText(text, `Copied "${label}". Paste it into your AI chat.`));
+  b.addEventListener("click", () => copyText(text, `Copied. Paste it into your AI chat.`));
   $("followups").append(b);
 }
 
