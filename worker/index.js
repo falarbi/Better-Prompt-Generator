@@ -113,7 +113,10 @@ async function checkToken(request, env, cors) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const cors = { "access-control-allow-origin": env.ALLOWED_ORIGIN, "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST, OPTIONS" };
+    // ALLOWED_ORIGIN can list several sites separated by commas, e.g. "https://a.pages.dev,https://falarbi.github.io"
+    const allowed = String(env.ALLOWED_ORIGIN || "").split(",").map(s => s.trim()).filter(Boolean);
+    const origin = request.headers.get("origin") || "";
+    const cors = { "access-control-allow-origin": allowed.includes(origin) ? origin : allowed[0] || "", "vary": "origin", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST, OPTIONS" };
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     if (request.method === "POST") {
       if (url.pathname === "/paystack-webhook") return onPayment(request, env);
