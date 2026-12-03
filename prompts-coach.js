@@ -64,7 +64,7 @@ const COACH_FORMAT_WORDS = {
 function buildCoachPrompt(s) {
   const t = PROMPT_TYPES[s.type];
   const h = { ...COACH_HELP[s.type], ...COACH_FORMATS[s.format] };
-  const who = s.year === "Postgraduate" ? "a postgraduate student" : s.year === "High school" ? "a high school student" : s.year ? `a ${s.year} student` : "a student";
+  const who = { "high school": "a high school student", undergraduate: "an undergraduate student", postgraduate: "a postgraduate student" }[s.level] || "a student";
   const out = [`Hi! I'm ${who}${s.programme ? ` doing ${s.programme}` : ""}${s.course ? `${s.programme ? ", studying" : " studying"} ${s.course}` : ""}.`];
   if (s.detail) out.push(COACH_DETAIL[s.detail]);
   out.push("", h.ask, "", `Here's what I need help with: ${String(s.topic || "").trim()}`);

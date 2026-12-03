@@ -153,3 +153,8 @@ body.solo { padding-bottom: 0; }
 .steps li { position: relative; margin: 0 0 12px; padding-left: 40px; counter-increment: s; }
 .steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
 [data-theme="dark"] .steps li::before { background: #ffb224; color: #101a33; }
+
+/* Optional hints and the Ghana switch (new form) */
+.opt { font-weight: 400; opacity: .7; font-size: 13px; margin-left: 4px; }
+.toggle { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 15px; font-weight: 500; cursor: pointer; }
+.toggle input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--blue); }

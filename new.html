@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Prompt Generator</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=5.0.0">
+  <script src="config.js?v=5.0.0"></script>
+  <script src="gate.js?v=5.0.0"></script>
+</head>
+<body>
+  <section id="gate" aria-labelledby="g-title">
+    <div class="gate-card">
+      <img src="logo.svg" alt="" width="56" height="56">
+      <h2 id="g-title">Write better prompts in seconds</h2>
+      <p>Pick your task, answer 4 quick questions, and get a prompt ready to paste into ChatGPT, Claude or Gemini.</p>
+      <p class="price"><s id="g-list"></s> <strong id="g-price"></strong></p>
+      <p class="deal">Launch price. One payment, yours to keep.</p>
+      <a id="g-pay" class="pay" href="#">Pay with MoMo or card</a>
+      <form id="g-form">
+        <p class="signin">Already paid? Sign in</p>
+        <div id="g-step1">
+          <label for="g-email">The email you paid with</label>
+          <div class="row"><input id="g-email" type="email" autocomplete="email" placeholder="you@example.com"><button type="submit">Email me a code</button></div>
+        </div>
+        <div id="g-step2" hidden>
+          <label for="g-otp">Enter the 6-digit code we emailed to <span id="g-sent"></span></label>
+          <div class="row"><input id="g-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><button type="submit">Unlock</button></div>
+          <button type="button" id="g-back" class="link">Use a different email</button>
+        </div>
+        <p id="g-msg" role="alert"></p>
+      </form>
+      <details class="gift">
+        <summary>Have a gift code?</summary>
+        <form id="g-gift" class="row"><input id="g-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234"><button type="submit">Unlock</button></form>
+        <p id="g-gmsg" role="alert"></p>
+      </details>
+    </div>
+  </section>
+  <main>
+    <div class="top">
+      <div class="brand"><img src="logo.svg" alt="" width="36" height="36"><span>Student Prompt<br>Generator</span></div>
+      <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span aria-hidden="true">Light mode</span><span class="track"><span class="knob"></span></span><span aria-hidden="true">Dark mode</span>
+      </button>
+    </div>
+    <script src="theme.js?v=5.0.0"></script>
+    <h1>What are you working on?</h1>
+    <p class="intro">Get a clear prompt to paste into any AI assistant.</p>
+
+    <form id="form">
+      <p class="note">* Required</p>
+      <fieldset>
+        <legend>I need help with * <small>Select one</small></legend>
+        <div class="chips" id="chips"></div>
+      </fieldset>
+      <select id="type" hidden></select>
+      <label>Topic or question *
+        <textarea id="topic" rows="2" required placeholder="e.g. How offer and acceptance works in a contract"></textarea>
+      </label>
+      <label id="material-field"><span id="material-label"></span>
+        <textarea id="material" rows="3" maxlength="10000" aria-describedby="material-count" placeholder="Paste the text here. If it is a file or photo, leave this empty and attach it in the AI chat."></textarea>
+        <small id="material-count" class="count" aria-live="off"></small>
+      </label>
+      <div class="field">Programme or subject *
+        <input id="course" required>
+        <ul id="course-list" class="suggestions" hidden></ul>
+      </div>
+      <label>Course <small class="opt">optional</small>
+        <input id="coursename" autocomplete="off" placeholder="e.g. Contract Law">
+      </label>
+      <div class="pair">
+      <label>Your level *
+        <select id="level">
+          <option value="high school">High school</option>
+          <option value="undergraduate" selected>Undergraduate</option>
+          <option value="postgraduate">Postgraduate</option>
+        </select>
+      </label>
+      <label>Answer format *
+        <select id="format">
+          <option value="step-by-step explanation">Step-by-step explanation</option>
+          <option value="bullet-point summary">Bullet-point summary</option>
+          <option value="table">Table</option>
+          <option value="short paragraphs with examples">Short paragraphs with examples</option>
+          <option value="code with each step explained">Code with each step explained</option>
+          <option value="draft for me to edit">Draft for me to edit</option>
+        </select>
+      </label>
+      </div>
+      <fieldset>
+        <legend>How well do you know it? * <small>Select one</small></legend>
+        <div class="chips" id="detail-chips">
+          <label><input type="radio" name="detail" value="beginner"><span>Beginner</span></label>
+          <label><input type="radio" name="detail" value="intermediate" checked><span>Intermediate</span></label>
+          <label><input type="radio" name="detail" value="advanced"><span>Advanced</span></label>
+        </div>
+      </fieldset>
+      <label>Where are you stuck? <small class="opt">optional</small>
+        <input id="stuck" autocomplete="off" placeholder="e.g. I don't know where to start">
+      </label>
+    </form>
+
+    <section id="result" hidden>
+      <h2>Your prompt</h2>
+      <p class="next">Copy it, paste it into your AI chat, then press send.</p>
+      <div class="bubble"><textarea id="output" rows="14" aria-label="Your prompt"></textarea></div>
+      <label class="toggle"><input id="ghana" type="checkbox" checked><span>Use examples from Ghana and British spelling</span></label>
+      <button id="copy" type="button">Copy prompt</button>
+      <span id="status" role="status"></span>
+    </section>
+  </main>
+  <footer class="bar">
+    <button type="submit" form="form">Generate prompt</button>
+    <p class="mark">franslab</p>
+  </footer>
+  <script src="courses.js?v=5.0.0"></script>
+  <script src="prompts.js?v=5.0.0"></script>
+  <script src="prompts-coach.js?v=5.0.0"></script>
+  <script src="new.js?v=5.0.0"></script>
+</body>
+</html>
