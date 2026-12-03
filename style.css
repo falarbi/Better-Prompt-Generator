@@ -187,3 +187,7 @@ body.solo { padding-bottom: 0; }
 [data-theme="dark"] .ai-row button:hover, [data-theme="dark"] .followups button:hover { box-shadow: 0 3px 10px rgba(0,0,0,.35); }
 @media (max-width: 440px) { .followups { grid-template-columns: 1fr; } .ai-row button { font-size: 14px; padding: 14px 6px; } }
 @media (prefers-reduced-motion: reduce) { .ai-row button, .followups button { transition: none; } }
+.ghostbtn { background: transparent; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 10px 18px; font-weight: 600; margin-left: 8px; cursor: pointer; }
+.ghostbtn:hover { border-color: var(--blue); }
+.ghostbtn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+[data-theme="dark"] .ghostbtn { color: var(--ink) !important; }

@@ -37,7 +37,7 @@ if (profile.course) $("coursename").value = profile.course;
 if (profile.level) $("level").value = profile.level;
 if (profile.detail) document.querySelector(`input[name="detail"][value="${profile.detail}"]`).checked = true;
 
-let lastData = null;
+let lastData = null, fromRecent = false;
 const render = () => { $("output").value = buildCoachPrompt({ ...lastData, ghana: $("ghana").checked }); };
 $("ghana").addEventListener("change", () => { if (lastData) render(); });
 
@@ -53,6 +53,7 @@ $("form").addEventListener("submit", e => {
     stuckText: $("stuck").value.trim(), rush: $("rush").checked
   };
   try { localStorage.setItem("formProfile", JSON.stringify({ programme: lastData.programme, course: lastData.course, level: lastData.level, detail: lastData.detail })); } catch {}
+  fromRecent = false;
   render();
   saveRecent();
   $("status").textContent = "";
@@ -130,14 +131,46 @@ function saveRecent() {
   try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 8))); } catch {}
   drawRecent();
 }
+function fillForm(d) {
+  const radio = document.querySelector(`input[name="task"][value="${d.type}"]`);
+  if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change")); }
+  $("topic").value = d.topic || "";
+  $("material").value = d.material || ""; countMaterial();
+  $("course").value = d.programme || "";
+  $("coursename").value = d.course || "";
+  $("level").value = d.level || "undergraduate";
+  $("format").value = d.format || $("format").value;
+  const det = document.querySelector(`input[name="detail"][value="${d.detail}"]`);
+  if (det) det.checked = true;
+  $("stuck").value = d.stuckText || "";
+  $("rush").checked = !!d.rush;
+}
+function closeResult() { $("result").hidden = true; fromRecent = false; $("status").textContent = ""; }
+
 $("recent-list").addEventListener("click", e => {
   const b = e.target.closest("button[data-i]");
   if (!b) return;
   lastData = readRecent()[b.dataset.i].data;
+  fillForm(lastData);
+  fromRecent = true;
   render();
   $("status").textContent = "";
   $("result").hidden = false;
   $("result").scrollIntoView({ behavior: "smooth" });
+});
+// Closing "Recent prompts" also hides a prompt that was only opened from it.
+$("recent").addEventListener("toggle", () => { if (!$("recent").open && fromRecent) closeResult(); });
+
+// Start over clears what was typed (the remembered programme, level and detail stay).
+$("reset").addEventListener("click", () => {
+  for (const id of ["topic", "material", "stuck"]) $(id).value = "";
+  $("rush").checked = false;
+  countMaterial();
+  lastData = null;
+  closeResult();
+  $("recent").open = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  $("topic").focus({ preventScroll: true });
 });
 $("recent-clear").addEventListener("click", () => {
   try { localStorage.removeItem(RECENT_KEY); } catch {}
