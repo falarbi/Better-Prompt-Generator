@@ -80,21 +80,31 @@ $("ai-row").addEventListener("click", async e => {
   if (!b) return;
   const win = window.open(b.dataset.url, "_blank");
   if (win) win.opener = null;
-  const ok = await copyText($("output").value, `Copied. Paste it into ${b.textContent}.`);
-  if (!win && ok) $("status").textContent = `Copied. Your browser blocked the new tab, so open ${b.textContent} yourself and paste.`;
+  const ok = await copyText($("output").value, `Copied. Paste it into ${b.dataset.name}.`);
+  if (!win && ok) $("status").textContent = `Copied. Your browser blocked the new tab, so open ${b.dataset.name} yourself and paste.`;
 });
 
 // Ready-made next messages for after the AI answers.
+const ICONS = {
+  simple: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  example: '<path d="M5 4h11l3 3v13H5zM9 12h6M9 16h6"/>',
+  quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
+  exam: '<path d="M4 6l8-3 8 3-8 3zM7 10.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/>',
+  sum: '<path d="M5 7h14M5 12h14M5 17h9"/>',
+  check: '<path d="M4 12.5l5 5L20 6.5"/>'
+};
 const FOLLOWUPS = [
-  ["Explain it more simply", "Explain that again in simpler words, as if I'm new to it. Use one everyday example."],
-  ["Give me an example", "Give me a worked example, then a similar one for me to try on my own."],
-  ["Quiz me on this", "Quiz me on this with 5 questions, one at a time. Wait for my answer each time and tell me what I got wrong."],
-  ["What could come up in the exam?", "What parts of this are most likely to come up in an exam? Give me the questions an examiner might ask."],
-  ["Summarise it in 5 lines", "Summarise all of that in 5 short lines I can revise from."],
-  ["Check my understanding", "Let me explain this back to you in my own words. Tell me what I got right and what I missed."]
+  ["Explain it more simply", "Explain that again in simpler words, as if I'm new to it. Use one everyday example.", "simple"],
+  ["Give me an example", "Give me a worked example, then a similar one for me to try on my own.", "example"],
+  ["Quiz me on this", "Quiz me on this with 5 questions, one at a time. Wait for my answer each time and tell me what I got wrong.", "quiz"],
+  ["What could come up in the exam?", "What parts of this are most likely to come up in an exam? Give me the questions an examiner might ask.", "exam"],
+  ["Summarise it in 5 lines", "Summarise all of that in 5 short lines I can revise from.", "sum"],
+  ["Check my understanding", "Let me explain this back to you in my own words. Tell me what I got right and what I missed.", "check"]
 ];
-for (const [label, text] of FOLLOWUPS) {
-  const b = Object.assign(document.createElement("button"), { type: "button", textContent: label });
+for (const [label, text, icon] of FOLLOWUPS) {
+  const b = Object.assign(document.createElement("button"), { type: "button" });
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon]}</svg>`;
+  b.append(label);
   b.addEventListener("click", () => copyText(text, `Copied. Paste it into your AI chat.`));
   $("followups").append(b);
 }
@@ -108,7 +118,7 @@ function drawRecent() {
   $("recent-list").replaceChildren(...list.map((r, i) => {
     const li = document.createElement("li"), b = document.createElement("button");
     b.type = "button";
-    b.textContent = r.data.topic.trim().replace(/\s+/g, " ").slice(0, 70) || "Untitled";
+    b.dataset.name = r.data.topic.trim().replace(/\s+/g, " ").slice(0, 70) || "Untitled";
     b.dataset.i = i;
     li.append(b);
     return li;
