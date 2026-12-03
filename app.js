@@ -18,7 +18,7 @@ const getCourse = setupCourseSearch($("course"), $("course-list"));
 function showMaterial() {
   const { material } = PROMPT_TYPES[$("type").value];
   $("material-field").hidden = !material;
-  $("material-label").textContent = material ? `Paste your ${material} (recommended)` : "";
+  $("material-label").textContent = material ? `Paste your ${material}` : "";
 }
 $("type").addEventListener("change", showMaterial);
 showMaterial();

@@ -79,7 +79,7 @@
   const showMaterial = () => {
     const { material } = PROMPT_TYPES[fields.type.value];
     fields.material.parentNode.hidden = !material;
-    materialText.textContent = material ? `Paste your ${material} (recommended)` : "";
+    materialText.textContent = material ? `Paste your ${material}` : "";
   };
 
   const count = el("span");
