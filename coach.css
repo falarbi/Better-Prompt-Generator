@@ -1,0 +1,45 @@
+/* The study coach: chat bubbles and tap-to-answer choices. */
+body.coach { padding-bottom: 24px; }
+#thread { display: flex; flex-direction: column; gap: 10px; margin: 22px 0 14px; }
+.msg { max-width: 88%; margin: 0; padding: 11px 15px; font: inherit; font-weight: 500; line-height: 1.45; border-radius: 18px 18px 18px 4px; background: #fff; color: var(--ink); text-align: left; }
+.msg.me { align-self: flex-end; border-radius: 18px 18px 4px 18px; background: var(--blue); color: #fff; cursor: pointer; }
+.msg.me:hover { filter: brightness(1.08); }
+.msg.me.skipped { background: transparent; color: var(--ink); border: 1.5px dashed var(--line); opacity: .75; }
+.msg.pop { animation: pop .22s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .msg.pop { animation: none; } }
+
+.card { margin: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.choice { display: flex; flex-direction: column; align-items: flex-start; padding: 9px 15px; font-size: 15px; font-weight: 500; text-align: left; background: transparent; color: var(--ink); border: 1.5px solid var(--line); border-radius: 16px; }
+.choice small { font-size: 12px; font-weight: 400; opacity: .75; }
+.choice:hover { border-color: var(--blue); filter: none; }
+.choice.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.card input, .card textarea { margin-top: 10px; }
+.card .choices + input, .card .choices + .other { margin-top: 12px; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.nav .next { margin-left: auto; }
+.ghost { padding: 9px 16px; font-size: 15px; font-weight: 500; background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.ghost:hover { border-color: var(--blue); filter: none; }
+.next { padding: 11px 24px; }
+.next.big { width: 100%; padding: 14px; margin-top: 10px; }
+.warn { min-height: 0; margin: 8px 0 0; font-size: 14px; color: #c0341d; }
+.warn:empty { display: none; }
+.card .count { margin-top: 4px; }
+
+.result { background: #fff; border-radius: 20px; padding: 16px; }
+.result .bubble { margin-bottom: 12px; }
+.toggle { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 15px; font-weight: 500; cursor: pointer; }
+.toggle input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--blue); }
+.status { display: block; min-height: 1.4em; margin-top: 8px; font-size: 14px; }
+body.coach .mark { margin: 24px 0 0; }
+
+[data-theme="dark"] .msg { background: #1b2847; }
+[data-theme="dark"] .msg.me { background: #ffb224; color: #101a33; }
+[data-theme="dark"] .msg.me.skipped { background: transparent; color: var(--ink); }
+[data-theme="dark"] .choice.on { color: #101a33; }
+[data-theme="dark"] .result { background: #1b2847; }
+[data-theme="dark"] .warn { color: #ff8a73; }
+[data-theme="dark"] .ghost { color: var(--ink); }
+[data-theme="dark"] .choice { color: var(--ink); }
+[data-theme="dark"] :is(.ghost, .choice:not(.on)) { color: var(--ink) !important; }

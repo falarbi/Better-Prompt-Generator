@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Prompt Generator</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=4.0.0">
+  <link rel="stylesheet" href="coach.css?v=4.0.1">
+  <script src="config.js?v=4.0.0"></script>
+  <script src="gate.js?v=4.0.0"></script>
+</head>
+<body class="coach">
+  <section id="gate" aria-labelledby="g-title">
+    <div class="gate-card">
+      <img src="logo.svg" alt="" width="56" height="56">
+      <h2 id="g-title">Write better prompts in seconds</h2>
+      <p>Pick your task, answer 4 quick questions, and get a prompt ready to paste into ChatGPT, Claude or Gemini.</p>
+      <p class="price"><s id="g-list"></s> <strong id="g-price"></strong></p>
+      <p class="deal">Launch price. One payment, yours to keep.</p>
+      <a id="g-pay" class="pay" href="#">Pay with MoMo or card</a>
+      <form id="g-form">
+        <p class="signin">Already paid? Sign in</p>
+        <div id="g-step1">
+          <label for="g-email">The email you paid with</label>
+          <div class="row"><input id="g-email" type="email" autocomplete="email" placeholder="you@example.com"><button type="submit">Email me a code</button></div>
+        </div>
+        <div id="g-step2" hidden>
+          <label for="g-otp">Enter the 6-digit code we emailed to <span id="g-sent"></span></label>
+          <div class="row"><input id="g-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><button type="submit">Unlock</button></div>
+          <button type="button" id="g-back" class="link">Use a different email</button>
+        </div>
+        <p id="g-msg" role="alert"></p>
+      </form>
+      <details class="gift">
+        <summary>Have a gift code?</summary>
+        <form id="g-gift" class="row"><input id="g-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234"><button type="submit">Unlock</button></form>
+        <p id="g-gmsg" role="alert"></p>
+      </details>
+    </div>
+  </section>
+  <main>
+    <div class="top">
+      <div class="brand"><img src="logo.svg" alt="" width="36" height="36"><span>Student Prompt<br>Generator</span></div>
+      <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span aria-hidden="true">Light mode</span><span class="track"><span class="knob"></span></span><span aria-hidden="true">Dark mode</span>
+      </button>
+    </div>
+    <script src="theme.js?v=4.0.0"></script>
+    <div id="thread" role="log" aria-live="polite" aria-label="Conversation with your study coach"></div>
+    <div id="panel"></div>
+    <p class="mark">franslab</p>
+  </main>
+  <script src="courses.js?v=4.0.0"></script>
+  <script src="prompts.js?v=4.0.0"></script>
+  <script src="prompts-coach.js?v=4.0.0"></script>
+  <script src="coach.js?v=4.0.0"></script>
+</body>
+</html>
