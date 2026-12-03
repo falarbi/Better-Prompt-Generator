@@ -33,7 +33,6 @@ countMaterial();
 
 const profile = (() => { try { return JSON.parse(localStorage.getItem("formProfile")) || {}; } catch { return {}; } })();
 if (profile.programme) $("course").value = profile.programme;
-if (profile.course) $("coursename").value = profile.course;
 if (profile.level) $("level").value = profile.level;
 if (profile.detail) document.querySelector(`input[name="detail"][value="${profile.detail}"]`).checked = true;
 
@@ -52,7 +51,7 @@ $("form").addEventListener("submit", e => {
     detail: document.querySelector('input[name="detail"]:checked').value,
     stuckText: $("stuck").value.trim(), rush: $("rush").checked
   };
-  try { localStorage.setItem("formProfile", JSON.stringify({ programme: lastData.programme, course: lastData.course, level: lastData.level, detail: lastData.detail })); } catch {}
+  try { localStorage.setItem("formProfile", JSON.stringify({ programme: lastData.programme, level: lastData.level, detail: lastData.detail })); } catch {}
   fromRecent = false;
   render();
   saveRecent();
