@@ -55,7 +55,7 @@ async function onPayment(request, env) {
   await env.CODES.put("paid:" + email, JSON.stringify({ ref, at: Date.now() }));
   await env.CODES.put("ref:" + ref, email);
   try {
-    await sendEmail(env, email, "You're in: Student Prompt Generator", welcomeEmail());
+    await sendEmail(env, email, "You're in: Student Prompt Generator", welcomeEmail(env.SITE_URL || undefined));
   } catch (e) { console.log("welcome email failed", ref, String(e)); }
   return new Response("ok");
 }
@@ -72,7 +72,7 @@ async function requestCode(request, env, cors) {
   await env.CODES.put("wait:" + email, "1", { expirationTtl: 60 });
   await env.CODES.put("otp:" + email, JSON.stringify({ code, tries: 0 }), { expirationTtl: 600 });
   try {
-    await sendEmail(env, email, "Your sign-in code: " + code, codeEmail(code));
+    await sendEmail(env, email, "Your sign-in code: " + code, codeEmail(code, env.SITE_URL || undefined));
   } catch (e) { console.log("code email failed", String(e)); }
   return ok(cors);
 }
