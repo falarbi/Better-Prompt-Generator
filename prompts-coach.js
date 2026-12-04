@@ -108,6 +108,11 @@ Object.assign(COACH_HELP, {
   }
 });
 
+// Tasks where the student's own text or file is the starting point, so no separate topic is needed.
+for (const k of ["assignment", "writing", "summary", "application"]) PROMPT_TYPES[k].topic = "none";
+PROMPT_TYPES.image.topic = "optional";
+PROMPT_TYPES.image.topicLabel = "What does the image show?";
+
 function buildCoachPrompt(s) {
   const t = PROMPT_TYPES[s.type];
   const h = { ...COACH_HELP[s.type], ...COACH_FORMATS[s.format] };
@@ -115,12 +120,14 @@ function buildCoachPrompt(s) {
   const out = [`Hi! I'm ${who}${s.programme ? ` doing ${s.programme}` : ""}${s.course ? `${s.programme ? ", studying" : " studying"} ${s.course}` : ""}.`];
   if (s.detail) out.push(COACH_DETAIL[s.detail]);
   if (s.rush) out.push("I'm short on time, so keep it brief and start with the most important points.");
-  out.push("", h.ask, "", `Here's what I need help with: ${String(s.topic || "").trim()}`);
+  out.push("", h.ask);
+  const topic = t.topic === "none" ? "" : String(s.topic || "").trim();
+  if (topic) out.push("", `Here's what I need help with: ${topic}`);
   if (s.extra && COACH_EXTRA[s.type]) out.push(COACH_EXTRA[s.type](String(s.extra).trim()));
   const stuck = [...(s.stuck || []), ...(s.stuckText ? [s.stuckText.trim()] : [])].filter(Boolean);
   if (stuck.length) out.push(`What I find hardest: ${stuck.join("; ")}.`);
   const text = t.material ? String(s.material || "").trim() : "";
-  if (text) out.push("", `Here's my ${t.material}:`, '"""', text, '"""');
+  if (text) out.push("", `Here ${/(notes|results)$/.test(t.material) ? "are" : "is"} my ${t.material}:`, '"""', text, '"""');
   else if (t.attach) out.push("", `If you can't see an ${t.attach} in this message, please tell me and wait for me to attach it. Don't guess what it shows.`);
   else if (t.mustHave) out.push("", `I haven't pasted my ${t.material} here. If it isn't attached to this message, please ask me for it and wait for my reply before doing anything else. Don't guess what it says.`);
   else if (t.material) out.push("", `If what I've written above isn't enough to work from, please ask me for the ${t.material} first.`);

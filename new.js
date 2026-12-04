@@ -25,7 +25,12 @@ const openIfExtra = () => { if (PROMPT_TYPES[$("type").value].more) setMore(true
 const getCourse = setupCourseSearch($("course"), $("course-list"));
 
 function showMaterial() {
-  const { material, hint } = PROMPT_TYPES[$("type").value];
+  const { material, hint, topic, topicLabel } = PROMPT_TYPES[$("type").value];
+  $("topic-field").hidden = topic === "none";
+  $("topic").required = topic !== "none" && topic !== "optional";
+  $("topic-label").replaceChildren(topicLabel || "Topic or question", ...(topic === "optional"
+    ? [" ", Object.assign(document.createElement("small"), { className: "opt", textContent: "optional" })]
+    : topic === "none" ? [] : [" *"]));
   $("task-hint").hidden = !hint;
   $("task-hint").textContent = hint || "";
   $("material-field").hidden = !material;
@@ -56,10 +61,10 @@ $("ghana").addEventListener("change", () => { if (lastData) render(); });
 
 $("form").addEventListener("submit", e => {
   e.preventDefault();
-  if (!$("topic").value.trim()) { $("topic").value = ""; $("form").reportValidity(); return; }
+  if ($("topic").required && !$("topic").value.trim()) { $("topic").value = ""; $("form").reportValidity(); return; }
   if (!getCourse()) { $("course").value = ""; $("form").reportValidity(); return; }
   lastData = {
-    type: $("type").value, topic: $("topic").value, material: $("material").value,
+    type: $("type").value, topic: PROMPT_TYPES[$("type").value].topic === "none" ? "" : $("topic").value, material: $("material").value,
     programme: getCourse(), course: $("coursename").value.trim(),
     level: $("level").value, format: $("format").value,
     detail: document.querySelector('input[name="detail"]:checked').value,
@@ -132,14 +137,15 @@ function drawRecent() {
   $("recent-list").replaceChildren(...list.map((r, i) => {
     const li = document.createElement("li"), b = document.createElement("button");
     b.type = "button";
-    b.textContent = r.data.topic.trim().replace(/\s+/g, " ").slice(0, 70) || "Untitled";
+    const label = (r.data.topic || r.data.material || "").trim().replace(/\s+/g, " ").slice(0, 70);
+    b.textContent = label || (PROMPT_TYPES[r.data.type] || {}).label || "Untitled";
     b.dataset.i = i;
     li.append(b);
     return li;
   }));
 }
 function saveRecent() {
-  const list = readRecent().filter(r => r.data.topic !== lastData.topic);
+  const list = readRecent().filter(r => JSON.stringify(r.data) !== JSON.stringify(lastData));
   list.unshift({ data: lastData });
   try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 8))); } catch {}
   drawRecent();
