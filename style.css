@@ -210,3 +210,6 @@ body.solo { padding-bottom: 0; }
 .attachnote { margin: 10px 0 0; font-weight: 600; }
 [hidden].taskhint, [hidden].attachnote { display: none; }
 [data-theme="dark"] :is(.taskhint, .attachnote) { background: rgba(255,255,255,.08); border-left-color: var(--orange); }
+.chips.collapsed label.extra { display: none; }
+.morebtn { margin: 10px 0 0; background: none; color: var(--blue); border: 0; padding: 6px 0; font-weight: 700; text-decoration: underline; cursor: pointer; }
+[data-theme="dark"] .morebtn { color: var(--orange) !important; }

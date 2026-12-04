@@ -72,6 +72,42 @@ COACH_HELP.image = {
   help: ["First describe what you can see, so I know you've read it correctly.", "Explain what it shows, step by step, in plain language.", "Name any labels, parts, symbols, axes or units, and say what each one means.", "If any part is blurry, cut off or unclear, say so instead of guessing.", "Then ask me one question to check I've understood."]
 };
 
+// More student tasks (this form only). Shown under "More tasks".
+Object.assign(PROMPT_TYPES, {
+  summary: { label: "Summarising my notes", material: "notes", mustHave: true, more: true },
+  quiz: { label: "Practice questions", more: true },
+  plan: { label: "Study plan", more: true },
+  presentation: { label: "Presentation or group project", more: true },
+  report: { label: "Lab or project report", material: "draft, results or notes", more: true },
+  application: { label: "CV, cover letter or application", material: "draft or the advert", more: true }
+});
+Object.assign(COACH_HELP, {
+  summary: {
+    ask: "I'd like to revise from my notes, so please help me summarise them.",
+    help: ["Give me a short summary of the main ideas.", "List the key terms with simple definitions.", "Flag the points most likely to be examined.", "Show how the ideas connect.", "Only use what is in my notes. If you add anything, say so clearly."]
+  },
+  quiz: {
+    ask: "I'd like to practise this topic with exam-style questions.",
+    help: ["Ask me one question at a time, starting easy and getting harder.", "Wait for my answer before showing the correct one.", "Mark my answer, explain what I missed and how an examiner would mark it.", "After 10 questions, tell me which parts I should revise.", "Don't invent facts. If you're not sure, say so."]
+  },
+  plan: {
+    ask: "I'd like a realistic study plan that I can actually follow.",
+    help: ["Ask me how many days or weeks I have and how many hours a day I can study.", "Break the topic into small parts and put them in order of importance.", "Build in revision, breaks and a catch-up day.", "Give me a simple timetable I can copy.", "Tell me how to check my progress each week."]
+  },
+  presentation: {
+    ask: "I'm preparing a presentation or group project and I'd like help planning it, without you doing all of it for me.",
+    help: ["Suggest a clear structure with a slide-by-slide outline.", "Give me a few short points to say on each slide.", "Suggest where a picture, chart or example would help.", "Tell me questions the audience or my lecturer might ask.", "Don't invent facts or sources, and flag anything I must check."]
+  },
+  report: {
+    ask: "I'm writing a lab, project or final-year report and I'd like help with its structure and content.",
+    help: ["Show the usual sections and what goes in each one.", "Check that my method, results and discussion fit together.", "Point out gaps or weak spots.", "Tell me what my lecturer is likely to look for.", "Don't invent data, results or references."]
+  },
+  application: {
+    ask: "I'm preparing a CV, cover letter, scholarship or National Service application and I'd like help making it strong and honest.",
+    help: ["Ask me for anything you need about my skills and experience.", "Suggest a clear structure.", "Show me how to match it to what the employer or scholarship wants.", "Give feedback on my wording and let me rewrite it myself.", "Don't invent experience, qualifications or achievements."]
+  }
+});
+
 function buildCoachPrompt(s) {
   const t = PROMPT_TYPES[s.type];
   const h = { ...COACH_HELP[s.type], ...COACH_FORMATS[s.format] };

@@ -9,9 +9,18 @@ for (const [key, t] of Object.entries(PROMPT_TYPES)) {
     $("type").dispatchEvent(new Event("change"));
   });
   const chip = document.createElement("label");
+  if (t.more) chip.className = "extra";
   chip.append(radio, Object.assign(document.createElement("span"), { textContent: t.label }));
   $("chips").append(chip);
 }
+
+function setMore(open) {
+  $("chips").classList.toggle("collapsed", !open);
+  $("more-tasks").textContent = open ? "Fewer tasks" : "More tasks";
+  $("more-tasks").setAttribute("aria-expanded", open);
+}
+$("more-tasks").addEventListener("click", () => setMore($("chips").classList.contains("collapsed")));
+const openIfExtra = () => { if (PROMPT_TYPES[$("type").value].more) setMore(true); };
 
 const getCourse = setupCourseSearch($("course"), $("course-list"));
 
@@ -137,7 +146,7 @@ function saveRecent() {
 }
 function fillForm(d) {
   const radio = document.querySelector(`input[name="task"][value="${d.type}"]`);
-  if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change")); }
+  if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change")); openIfExtra(); }
   $("topic").value = d.topic || "";
   $("material").value = d.material || ""; countMaterial();
   $("course").value = d.programme || "";
