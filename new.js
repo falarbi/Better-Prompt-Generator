@@ -16,7 +16,9 @@ for (const [key, t] of Object.entries(PROMPT_TYPES)) {
 const getCourse = setupCourseSearch($("course"), $("course-list"));
 
 function showMaterial() {
-  const { material } = PROMPT_TYPES[$("type").value];
+  const { material, hint } = PROMPT_TYPES[$("type").value];
+  $("task-hint").hidden = !hint;
+  $("task-hint").textContent = hint || "";
   $("material-field").hidden = !material;
   $("material-label").textContent = material ? `Paste your ${material}` : "";
 }
@@ -37,7 +39,10 @@ if (profile.level) $("level").value = profile.level;
 if (profile.detail) document.querySelector(`input[name="detail"][value="${profile.detail}"]`).checked = true;
 
 let lastData = null, fromRecent = false;
-const render = () => { $("output").value = buildCoachPrompt({ ...lastData, ghana: $("ghana").checked }); };
+const render = () => {
+  $("output").value = buildCoachPrompt({ ...lastData, ghana: $("ghana").checked });
+  $("attach-note").hidden = !PROMPT_TYPES[lastData.type].attach;
+};
 $("ghana").addEventListener("change", () => { if (lastData) render(); });
 
 $("form").addEventListener("submit", e => {

@@ -61,6 +61,17 @@ const COACH_FORMAT_WORDS = {
   "draft for me to edit": "a draft for me to edit"
 };
 
+// Image help lives here (not in prompts.js) so only this form gets it.
+PROMPT_TYPES.image = {
+  label: "Explaining an image",
+  attach: "image",
+  hint: "Attach your picture, diagram, graph or screenshot in the AI chat, then paste this prompt with it. Say below what it shows and what you want to know."
+};
+COACH_HELP.image = {
+  ask: "I'm sharing an image (a diagram, graph, table, screenshot or photo of notes) and I'd like help understanding it.",
+  help: ["First describe what you can see, so I know you've read it correctly.", "Explain what it shows, step by step, in plain language.", "Name any labels, parts, symbols, axes or units, and say what each one means.", "If any part is blurry, cut off or unclear, say so instead of guessing.", "Then ask me one question to check I've understood."]
+};
+
 function buildCoachPrompt(s) {
   const t = PROMPT_TYPES[s.type];
   const h = { ...COACH_HELP[s.type], ...COACH_FORMATS[s.format] };
@@ -74,6 +85,7 @@ function buildCoachPrompt(s) {
   if (stuck.length) out.push(`What I find hardest: ${stuck.join("; ")}.`);
   const text = t.material ? String(s.material || "").trim() : "";
   if (text) out.push("", `Here's my ${t.material}:`, '"""', text, '"""');
+  else if (t.attach) out.push("", `If you can't see an ${t.attach} in this message, please tell me and wait for me to attach it. Don't guess what it shows.`);
   else if (t.mustHave) out.push("", `I haven't pasted my ${t.material} here. If it isn't attached to this message, please ask me for it and wait for my reply before doing anything else. Don't guess what it says.`);
   else if (t.material) out.push("", `If what I've written above isn't enough to work from, please ask me for the ${t.material} first.`);
   out.push("", "Here's how I'd like you to help:", ...h.help.map(e => `- ${e}`));

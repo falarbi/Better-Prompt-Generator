@@ -206,3 +206,7 @@ body.solo { padding-bottom: 0; }
 .reshead h2 { margin: 0; }
 .reshead .newbtn { margin-top: 0; padding: 8px 16px; }
 .reshead { margin-bottom: 6px; }
+.taskhint, .attachnote { margin: 4px 0 14px; padding: 10px 14px; border-radius: 12px; background: rgba(31,79,191,.09); border-left: 4px solid var(--blue); font-size: 15px; line-height: 1.45; }
+.attachnote { margin: 10px 0 0; font-weight: 600; }
+[hidden].taskhint, [hidden].attachnote { display: none; }
+[data-theme="dark"] :is(.taskhint, .attachnote) { background: rgba(255,255,255,.08); border-left-color: var(--orange); }
