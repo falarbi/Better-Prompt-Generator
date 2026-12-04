@@ -1,0 +1,62 @@
+/* Polish for the new form only (loaded after style.css by new.html) */
+body { background: linear-gradient(180deg, #dfe9ff 0, var(--sky) 320px) no-repeat, var(--sky); }
+[data-theme="dark"] body { background: var(--sky); }
+main { max-width: 620px; padding: 24px 18px 56px; }
+h1 { margin: 30px 0 8px; font-size: clamp(28px, 7.4vw, 38px); line-height: 1.1; }
+.intro { margin: 0 0 24px; font-size: 17px; line-height: 1.5; opacity: .85; max-width: 34ch; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+form.flow { background: none; padding: 0; border-radius: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+form.flow .note { margin: 0 0 -6px; }
+.card { background: #fff; border-radius: 24px; padding: 24px 22px 8px; box-shadow: 0 1px 2px rgba(23,33,58,.06), 0 10px 28px rgba(31,79,191,.08); }
+[data-theme="dark"] .card { background: #1b2847; box-shadow: 0 8px 26px rgba(0,0,0,.28); }
+.cardtitle { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; font-size: 20px; letter-spacing: -0.01em; }
+.num { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font: 700 15px Figtree, sans-serif; }
+[data-theme="dark"] .num { color: #101a33; }
+.card label, .card .field { margin-bottom: 20px; }
+.card fieldset { margin-bottom: 20px; }
+.card legend { margin-bottom: 10px; }
+.card :is(input, select, textarea) { margin-top: 8px; padding: 14px 15px; border-radius: 14px; }
+.card textarea { line-height: 1.45; }
+.card .toggle { margin: 0 0 20px; }
+.opt { margin-left: 6px; }
+.count { margin-top: 6px; }
+
+/* Task tiles */
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.tiles label { margin: 0; }
+.tiles span { display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 16px; background: transparent; font-weight: 600; font-size: 15px; line-height: 1.25; transition: transform .12s, border-color .12s, background .12s, box-shadow .12s; }
+.tiles span svg { flex: none; padding: 6px; width: 34px; height: 34px; border-radius: 10px; background: rgba(31,79,191,.1); color: var(--blue); box-sizing: border-box; }
+[data-theme="dark"] .tiles span svg { background: rgba(255,178,36,.14); }
+.tiles span:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(31,79,191,.12); }
+.tiles input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 6px 16px rgba(31,79,191,.28); }
+.tiles input:checked + span svg { background: rgba(255,255,255,.2); color: #fff; }
+[data-theme="dark"] .tiles input:checked + span { color: #101a33; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+[data-theme="dark"] .tiles input:checked + span svg { background: rgba(16,26,51,.15); color: #101a33; }
+.tiles input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.morebtn { margin: 12px 0 0; padding: 8px 2px; }
+
+/* How well do you know it: three equal choices */
+.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.levels label { margin: 0; }
+.levels span { padding: 12px 6px; text-align: center; font-weight: 600; border-radius: 14px; }
+
+/* Task hint */
+.taskhint { margin: 0 0 20px; }
+
+/* Bottom bar */
+.bar { background: rgba(238,243,255,.92); backdrop-filter: blur(8px); }
+[data-theme="dark"] .bar { background: rgba(16,26,51,.92); }
+.gen { display: flex !important; align-items: center; justify-content: center; gap: 10px; padding: 16px 20px; font-size: 17px; box-shadow: 0 8px 20px rgba(31,79,191,.3); transition: transform .12s, box-shadow .12s; }
+.gen:hover { transform: translateY(-1px); }
+.gen:active { transform: scale(.98); }
+[data-theme="dark"] .gen { box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+
+/* Result: one calm reveal when a prompt appears */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+#result:not([hidden]) { animation: rise .4s ease-out; margin-top: 32px; }
+#result .group { margin-top: 28px; padding-top: 24px; }
+.recent { margin: 24px 2px 0; }
+@media (max-width: 380px) { .tiles span { font-size: 14px; padding: 10px; gap: 8px; } .tiles span svg { width: 30px; height: 30px; } }
+@media (prefers-reduced-motion: reduce) { #result:not([hidden]) { animation: none; } .tiles span, .gen { transition: none; } }
+.card { min-width: 0; } .tiles > label { min-width: 0; }

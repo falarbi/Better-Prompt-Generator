@@ -1,5 +1,21 @@
 const $ = id => document.getElementById(id);
 
+const TASK_ICONS = {
+  assignment: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+  research: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  exam: '<path d="M4 6l8-3 8 3-8 3zM7 10.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/>',
+  writing: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+  teach: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  coding: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+  image: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 3 3 3-3 3 3"/>',
+  summary: '<path d="M5 7h14M5 12h14M5 17h9"/>',
+  quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
+  plan: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  presentation: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>',
+  report: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
+  application: '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/>'
+};
+
 for (const [key, t] of Object.entries(PROMPT_TYPES)) {
   $("type").add(new Option(t.label, key));
 
@@ -10,7 +26,10 @@ for (const [key, t] of Object.entries(PROMPT_TYPES)) {
   });
   const chip = document.createElement("label");
   if (t.more) chip.className = "extra";
-  chip.append(radio, Object.assign(document.createElement("span"), { textContent: t.label }));
+  const face = document.createElement("span");
+  face.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TASK_ICONS[key] || ""}</svg>`;
+  face.append(t.label);
+  chip.append(radio, face);
   $("chips").append(chip);
 }
 

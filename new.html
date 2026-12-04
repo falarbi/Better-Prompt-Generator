@@ -8,9 +8,10 @@
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=5.7.1">
-  <script src="config.js?v=5.7.1"></script>
-  <script src="gate.js?v=5.7.1"></script>
+  <link rel="stylesheet" href="style.css?v=5.8.0">
+  <link rel="stylesheet" href="polish.css?v=5.8.1">
+  <script src="config.js?v=5.8.0"></script>
+  <script src="gate.js?v=5.8.0"></script>
 </head>
 <body>
   <section id="gate" aria-labelledby="g-title">
@@ -48,64 +49,74 @@
         <span aria-hidden="true">Light mode</span><span class="track"><span class="knob"></span></span><span aria-hidden="true">Dark mode</span>
       </button>
     </div>
-    <script src="theme.js?v=5.7.1"></script>
-    <h1>What are you working on?</h1>
-    <p class="intro">Get a clear prompt to paste into any AI assistant.</p>
+    <script src="theme.js?v=5.8.0"></script>
+    <h1>What do you need help with today?</h1>
+    <p class="intro">Answer three quick steps and get a clear prompt to paste into ChatGPT, Claude or Gemini.</p>
 
-    <form id="form">
+    <form id="form" class="flow">
       <p class="note">* Required</p>
-      <fieldset>
-        <legend>I need help with * <small>Select one</small></legend>
-        <div class="chips collapsed" id="chips"></div>
-        <button type="button" id="more-tasks" class="morebtn" aria-expanded="false">More tasks</button>
-      </fieldset>
-      <select id="type" hidden></select>
-      <p id="task-hint" class="taskhint" hidden></p>
-      <label id="topic-field"><span id="topic-label">Topic or question *</span>
-        <textarea id="topic" rows="2" required placeholder="Type the topic or question here"></textarea>
-      </label>
-      <label id="material-field"><span id="material-label"></span>
-        <textarea id="material" rows="3" maxlength="10000" aria-describedby="material-count" placeholder="Paste the text here. If it is a file or photo, leave this empty and attach it in the AI chat."></textarea>
-        <small id="material-count" class="count" aria-live="off"></small>
-      </label>
-      <div class="field">Programme or subject *
-        <input id="course" required>
-        <ul id="course-list" class="suggestions" hidden></ul>
-      </div>
-      <label>Course <small class="opt">optional</small>
-        <input id="coursename" autocomplete="off" placeholder="Type your course title">
-      </label>
-      <div class="pair">
-      <label>Your level *
-        <select id="level">
-          <option value="high school">High school</option>
-          <option value="undergraduate" selected>Undergraduate</option>
-          <option value="postgraduate">Postgraduate</option>
-        </select>
-      </label>
-      <label>Answer format *
-        <select id="format">
-          <option value="step-by-step explanation">Step-by-step explanation</option>
-          <option value="bullet-point summary">Bullet-point summary</option>
-          <option value="table">Table</option>
-          <option value="short paragraphs with examples">Short paragraphs with examples</option>
-          <option value="code with each step explained">Code with each step explained</option>
-          <option value="draft for me to edit">Draft for me to edit</option>
-        </select>
-      </label>
-      </div>
-      <fieldset>
-        <legend>How well do you know it? * <small>Select one</small></legend>
-        <div class="chips" id="detail-chips">
-          <label><input type="radio" name="detail" value="beginner"><span>Beginner</span></label>
-          <label><input type="radio" name="detail" value="intermediate" checked><span>Intermediate</span></label>
-          <label><input type="radio" name="detail" value="advanced"><span>Advanced</span></label>
+
+      <section class="card">
+        <h2 class="cardtitle"><span class="num">1</span>What do you need?</h2>
+        <fieldset>
+          <legend class="sr">I need help with * (select one)</legend>
+          <div class="chips tiles collapsed" id="chips"></div>
+          <button type="button" id="more-tasks" class="morebtn" aria-expanded="false">More tasks</button>
+        </fieldset>
+        <select id="type" hidden></select>
+        <p id="task-hint" class="taskhint" hidden></p>
+        <label id="topic-field"><span id="topic-label">Topic or question *</span>
+          <textarea id="topic" rows="2" required placeholder="Type the topic or question here"></textarea>
+        </label>
+        <label id="material-field"><span id="material-label"></span>
+          <textarea id="material" rows="3" maxlength="10000" aria-describedby="material-count" placeholder="Paste the text here. If it is a file or photo, leave this empty and attach it in the AI chat."></textarea>
+          <small id="material-count" class="count" aria-live="off"></small>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2 class="cardtitle"><span class="num">2</span>Tell us about you</h2>
+        <div class="field">Programme or subject *
+          <input id="course" required>
+          <ul id="course-list" class="suggestions" hidden></ul>
         </div>
-      </fieldset>
-      <label>Where are you stuck? <small class="opt">optional</small>
-        <input id="stuck" autocomplete="off" placeholder="Say what is confusing you">
-      </label>
-      <label class="toggle"><input id="rush" type="checkbox"><span>I'm short on time, keep it brief</span></label>
+        <label>Course <small class="opt">optional</small>
+          <input id="coursename" autocomplete="off" placeholder="Type your course title">
+        </label>
+        <label>Your level *
+          <select id="level">
+            <option value="high school">High school</option>
+            <option value="undergraduate" selected>Undergraduate</option>
+            <option value="postgraduate">Postgraduate</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>How well do you know it? *</legend>
+          <div class="chips levels" id="detail-chips">
+            <label><input type="radio" name="detail" value="beginner"><span>Beginner</span></label>
+            <label><input type="radio" name="detail" value="intermediate" checked><span>Intermediate</span></label>
+            <label><input type="radio" name="detail" value="advanced"><span>Advanced</span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <h2 class="cardtitle"><span class="num">3</span>How should the AI answer?</h2>
+        <label>Answer format *
+          <select id="format">
+            <option value="step-by-step explanation">Step-by-step explanation</option>
+            <option value="bullet-point summary">Bullet-point summary</option>
+            <option value="table">Table</option>
+            <option value="short paragraphs with examples">Short paragraphs with examples</option>
+            <option value="code with each step explained">Code with each step explained</option>
+            <option value="draft for me to edit">Draft for me to edit</option>
+          </select>
+        </label>
+        <label>Where are you stuck? <small class="opt">optional</small>
+          <input id="stuck" autocomplete="off" placeholder="Say what is confusing you">
+        </label>
+        <label class="toggle"><input id="rush" type="checkbox"><span>I'm short on time, keep it brief</span></label>
+      </section>
     </form>
 
     <details id="recent" class="recent" hidden>
@@ -143,12 +154,12 @@
     </section>
   </main>
   <footer class="bar">
-    <button type="submit" form="form">Generate prompt</button>
+    <button type="submit" form="form" class="gen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="currentColor"/></svg>Generate my prompt</button>
     <p class="mark">franslab</p>
   </footer>
-  <script src="courses.js?v=5.7.1"></script>
-  <script src="prompts.js?v=5.7.1"></script>
-  <script src="prompts-coach.js?v=5.7.1"></script>
-  <script src="new.js?v=5.7.1"></script>
+  <script src="courses.js?v=5.8.0"></script>
+  <script src="prompts.js?v=5.8.0"></script>
+  <script src="prompts-coach.js?v=5.8.0"></script>
+  <script src="new.js?v=5.8.0"></script>
 </body>
 </html>
